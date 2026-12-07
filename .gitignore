@@ -1,4 +1,8 @@
 .env
+venv/
+.venv/
 __pycache__/
 *.pyc
-.venv/
+data/imagenes/*
+!data/imagenes/.gitkeep
+.DS_Store
