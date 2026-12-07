@@ -1,0 +1,72 @@
+[
+  {
+    "id": "Q01", "idioma": "es",
+    "consulta": "¿Qué juegos de estrategia espacial permiten explorar la galaxia y gestionar un imperio?",
+    "juegos_relevantes": ["stellaris", "homeworld", "eve-online"],
+    "tipo_esperado": "jugabilidad",
+    "respuesta_esperada": "Stellaris (gran estrategia 4X en una galaxia generada); Homeworld como estrategia espacial en tiempo real y EVE Online como MMO espacial."
+  },
+  {
+    "id": "Q02", "idioma": "es",
+    "consulta": "Explica la historia principal de Elden Ring y lo que ocurrió con el Círculo de Elden",
+    "juegos_relevantes": ["elden-ring"],
+    "tipo_esperado": "lore",
+    "respuesta_esperada": "El Círculo de Elden fue destrozado en las Tierras Intermedias; el jugador, un Sinluz, debe reunir las Grandes Runas y convertirse en Señor del Círculo."
+  },
+  {
+    "id": "Q03", "idioma": "es",
+    "consulta": "Juego de exploración espacial donde el sistema solar se reinicia en un bucle temporal cuando explota el sol",
+    "juegos_relevantes": ["outer-wilds"],
+    "tipo_esperado": "lore",
+    "respuesta_esperada": "Outer Wilds: el jugador queda atrapado en un bucle de 22 minutos que termina con la supernova del sol."
+  },
+  {
+    "id": "Q04", "idioma": "es",
+    "consulta": "Videojuego de supervivencia bajo el agua en un planeta oceánico alienígena",
+    "juegos_relevantes": ["subnautica"],
+    "tipo_esperado": "jugabilidad",
+    "respuesta_esperada": "Subnautica: el jugador sobrevive tras estrellarse en el planeta oceánico 4546B."
+  },
+  {
+    "id": "Q05", "idioma": "es",
+    "consulta": "¿Cómo funciona el combate con postura y desvíos en el juego del shinobi del Japón feudal?",
+    "juegos_relevantes": ["sekiro-shadows-die-twice"],
+    "tipo_esperado": "jugabilidad",
+    "respuesta_esperada": "Sekiro: Shadows Die Twice: el combate se centra en romper la postura del enemigo desviando sus ataques para asestar un golpe letal."
+  },
+  {
+    "id": "Q06", "idioma": "es",
+    "consulta": "Juego de simulación de granja en el que heredas la parcela de tu abuelo en un pueblo",
+    "juegos_relevantes": ["stardew-valley"],
+    "tipo_esperado": "resumen",
+    "respuesta_esperada": "Stardew Valley: el protagonista hereda la granja de su abuelo en Pueblo Pelícano."
+  },
+  {
+    "id": "Q07", "idioma": "es",
+    "consulta": "¿Cómo fue la recepción de la crítica de Baldur's Gate 3 y qué premios ganó?",
+    "juegos_relevantes": ["baldur-s-gate-iii"],
+    "tipo_esperado": "resena",
+    "respuesta_esperada": "Baldur's Gate 3 recibió aclamación universal y ganó el premio a juego del año en The Game Awards 2023."
+  },
+  {
+    "id": "Q08", "idioma": "es",
+    "consulta": "Juego para diseñar cohetes y poner naves en órbita con física realista",
+    "juegos_relevantes": ["kerbal-space-program"],
+    "tipo_esperado": "jugabilidad",
+    "respuesta_esperada": "Kerbal Space Program: el jugador dirige el programa espacial de los kerbals, construye cohetes y simula mecánica orbital."
+  },
+  {
+    "id": "Q09", "idioma": "en",
+    "consulta": "Which game follows a silent knight exploring the fallen insect kingdom of Hallownest?",
+    "juegos_relevantes": ["hollow-knight"],
+    "tipo_esperado": "lore",
+    "respuesta_esperada": "Hollow Knight: the Knight explores Hallownest, a ruined kingdom of insects consumed by the Infection."
+  },
+  {
+    "id": "Q10", "idioma": "en",
+    "consulta": "Free and open-source real-time strategy game about ancient civilizations",
+    "juegos_relevantes": ["0-a-d", "age-of-empires-ii-the-age-of-kings"],
+    "tipo_esperado": "resumen",
+    "respuesta_esperada": "0 A.D., a free and open-source historical RTS covering ancient civilizations (Age of Empires II as a related commercial RTS)."
+  }
+]
