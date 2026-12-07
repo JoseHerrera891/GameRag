@@ -1,0 +1,1754 @@
+[
+  {
+    "slug": "elden-ring",
+    "titulo": "Elden Ring",
+    "fecha_lanzamiento": "2022-02-25T00:00:00Z",
+    "wikidata_id": "Q64826862",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Elden_Ring",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Elden_Ring",
+      "wikidata": "https://www.wikidata.org/wiki/Q64826862"
+    },
+    "desarrolladores": [
+      "FromSoftware"
+    ],
+    "distribuidores": [
+      "Bandai Namco Entertainment",
+      "FromSoftware"
+    ],
+    "generos": [
+      "videojuego de rol de acción",
+      "Soulslike",
+      "dark fantasy video game"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "PlayStation 4",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": [
+      "Hidetaka Miyazaki"
+    ]
+  },
+  {
+    "slug": "the-legend-of-zelda-breath-of-the-wild",
+    "titulo": "The Legend of Zelda: Breath of the Wild",
+    "fecha_lanzamiento": "2017-03-03T00:00:00Z",
+    "wikidata_id": "Q17185964",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
+      "wikidata": "https://www.wikidata.org/wiki/Q17185964"
+    },
+    "desarrolladores": [
+      "Nintendo Entertainment Planning & Development",
+      "Monolith Soft"
+    ],
+    "distribuidores": [
+      "Nintendo"
+    ],
+    "generos": [
+      "acción-aventura",
+      "videojuego de rol",
+      "videojuego posapocalíptico"
+    ],
+    "plataformas": [
+      "Nintendo Wii U"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Hidemaro Fujibayashi"
+    ]
+  },
+  {
+    "slug": "hollow-knight",
+    "titulo": "Hollow Knight",
+    "fecha_lanzamiento": "2017-02-24T00:00:00Z",
+    "wikidata_id": "Q29300592",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Hollow_Knight",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Hollow_Knight",
+      "wikidata": "https://www.wikidata.org/wiki/Q29300592"
+    },
+    "desarrolladores": [
+      "Team Cherry"
+    ],
+    "distribuidores": [
+      "Team Cherry"
+    ],
+    "generos": [
+      "metroidvania",
+      "videojuego con personajes LGBT",
+      "videojuego de plataformas en 2D",
+      "soulsvania"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Linux",
+      "PlayStation 4",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "stardew-valley",
+    "titulo": "Stardew Valley",
+    "fecha_lanzamiento": "2016-02-26T00:00:00Z",
+    "wikidata_id": "Q23013817",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Stardew_Valley",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Stardew_Valley",
+      "wikidata": "https://www.wikidata.org/wiki/Q23013817"
+    },
+    "desarrolladores": [
+      "ConcernedApe LLC",
+      "Eric Barone"
+    ],
+    "distribuidores": [
+      "Chucklefish",
+      "ConcernedApe LLC",
+      "505 Games"
+    ],
+    "generos": [
+      "videojuego de simulación",
+      "videojuego de rol",
+      "videojuego de simulación de vida",
+      "farming simulation game",
+      "farm life sim"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Linux",
+      "PlayStation 4",
+      "PlayStation Vita",
+      "Android",
+      "Xbox Series X|S",
+      "ARM",
+      "Apple TV",
+      "Chrome OS",
+      "máquina virtual Java",
+      "Nintendo 3DS",
+      "Ouya",
+      "PlayStation 3",
+      "Nintendo Wii U",
+      "Windows Phone",
+      "New Nintendo 3DS"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": [
+      "Eric Barone"
+    ]
+  },
+  {
+    "slug": "minecraft",
+    "titulo": "Minecraft",
+    "fecha_lanzamiento": "2009-05-17T00:00:00Z",
+    "wikidata_id": "Q49740",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Minecraft",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Minecraft",
+      "wikidata": "https://www.wikidata.org/wiki/Q49740"
+    },
+    "desarrolladores": [
+      "Mojang Studios",
+      "Microsoft"
+    ],
+    "distribuidores": [
+      "Xbox Game Studios",
+      "Mojang Studios",
+      "Sony Interactive Entertainment"
+    ],
+    "generos": [
+      "videojuego de supervivencia",
+      "acción-aventura",
+      "videojuego sandbox",
+      "retro-style video game",
+      "videojuego de construcción y gestión"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "Android",
+      "Linux",
+      "PlayStation 3",
+      "macOS",
+      "PlayStation 4",
+      "PlayStation Vita",
+      "Windows Phone",
+      "Chrome OS",
+      "Ouya",
+      "máquina virtual Java",
+      "Nintendo Wii U",
+      "New Nintendo 3DS",
+      "Apple TV",
+      "Nintendo 3DS",
+      "ARM",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "the-witcher-3-wild-hunt",
+    "titulo": "The Witcher 3: Wild Hunt",
+    "fecha_lanzamiento": "2015-05-19T00:00:00Z",
+    "wikidata_id": "Q4267401",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
+      "wikidata": "https://www.wikidata.org/wiki/Q4267401"
+    },
+    "desarrolladores": [
+      "CD Projekt RED"
+    ],
+    "distribuidores": [
+      "CD Projekt RED",
+      "CD Projekt",
+      "Namco",
+      "Warner Bros. Interactive Entertainment"
+    ],
+    "generos": [
+      "videojuego de rol de acción",
+      "videojuego de fantasía"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "PlayStation 4",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "celeste",
+    "titulo": "Celeste",
+    "fecha_lanzamiento": "2018-01-25T00:00:00Z",
+    "wikidata_id": "Q28451532",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Celeste_(videojuego)",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
+      "wikidata": "https://www.wikidata.org/wiki/Q28451532"
+    },
+    "desarrolladores": [],
+    "distribuidores": [],
+    "generos": [
+      "videojuego de plataformas"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "Linux",
+      "macOS",
+      "PlayStation 4"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "hades",
+    "titulo": "Hades",
+    "fecha_lanzamiento": "2018-12-06T00:00:00Z",
+    "wikidata_id": "Q59756366",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Hades_(videojuego)",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Hades_(video_game)",
+      "wikidata": "https://www.wikidata.org/wiki/Q59756366"
+    },
+    "desarrolladores": [
+      "Supergiant Games"
+    ],
+    "distribuidores": [
+      "Supergiant Games"
+    ],
+    "generos": [
+      "videojuego de rol de acción",
+      "roguelite",
+      "videojuego de mazmorras"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 4",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "undertale",
+    "titulo": "Undertale",
+    "fecha_lanzamiento": "2015-09-15T00:00:00Z",
+    "wikidata_id": "Q21039924",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Undertale",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Undertale",
+      "wikidata": "https://www.wikidata.org/wiki/Q21039924"
+    },
+    "desarrolladores": [
+      "Toby Fox",
+      "8-4"
+    ],
+    "distribuidores": [
+      "Fangamer",
+      "8-4"
+    ],
+    "generos": [
+      "videojuego de rol",
+      "videojuego de lógica",
+      "videojuego con personajes LGBT",
+      "lluvia de balas",
+      "comedy video game"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Linux",
+      "PlayStation 4",
+      "PlayStation Vita",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "red-dead-redemption-2",
+    "titulo": "Red Dead Redemption 2",
+    "fecha_lanzamiento": "2018-10-26T00:00:00Z",
+    "wikidata_id": "Q27438121",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Red_Dead_Redemption_2",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Red_Dead_Redemption_2",
+      "wikidata": "https://www.wikidata.org/wiki/Q27438121"
+    },
+    "desarrolladores": [],
+    "distribuidores": [],
+    "generos": [
+      "acción-aventura"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "god-of-war",
+    "titulo": "God of War",
+    "fecha_lanzamiento": "2018-04-20T00:00:00Z",
+    "wikidata_id": "Q18345138",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/God_of_War_(videojuego_de_2018)",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+      "wikidata": "https://www.wikidata.org/wiki/Q18345138"
+    },
+    "desarrolladores": [
+      "Santa Monica Studio",
+      "Jetpack Interactive"
+    ],
+    "distribuidores": [
+      "Sony Interactive Entertainment",
+      "PlayStation PC LLC"
+    ],
+    "generos": [
+      "acción-aventura"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "portal-2",
+    "titulo": "Portal 2",
+    "fecha_lanzamiento": "2011-04-18T00:00:00Z",
+    "wikidata_id": "Q279446",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Portal_2",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Portal_2",
+      "wikidata": "https://www.wikidata.org/wiki/Q279446"
+    },
+    "desarrolladores": [
+      "Valve Corporation"
+    ],
+    "distribuidores": [
+      "Valve Corporation"
+    ],
+    "generos": [
+      "videojuego de lógica",
+      "disparos en primera persona",
+      "videojuego de ciencia ficción",
+      "videojuego posapocalíptico"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 3",
+      "Linux"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "half-life-2",
+    "titulo": "Half-Life 2",
+    "fecha_lanzamiento": "2004-11-16T00:00:00Z",
+    "wikidata_id": "Q193581",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Half-Life_2",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Half-Life_2",
+      "wikidata": "https://www.wikidata.org/wiki/Q193581"
+    },
+    "desarrolladores": [
+      "Valve Corporation"
+    ],
+    "distribuidores": [
+      "Valve Corporation"
+    ],
+    "generos": [
+      "disparos en primera persona",
+      "videojuego de ciencia ficción",
+      "videojuego posapocalíptico",
+      "science fiction horror"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "PlayStation 3",
+      "macOS",
+      "Linux",
+      "Android"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "mass-effect-2",
+    "titulo": "Mass Effect 2",
+    "fecha_lanzamiento": "2010-01-26T00:00:00Z",
+    "wikidata_id": "Q725057",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Mass_Effect_2",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Mass_Effect_2",
+      "wikidata": "https://www.wikidata.org/wiki/Q725057"
+    },
+    "desarrolladores": [
+      "Bioware"
+    ],
+    "distribuidores": [
+      "Electronic Arts"
+    ],
+    "generos": [
+      "videojuego de rol",
+      "disparos en tercera persona",
+      "Temas LGBT en videojuegos",
+      "videojuego con personajes LGBT",
+      "videojuego de ciencia ficción",
+      "space opera video game"
+    ],
+    "plataformas": [
+      "PlayStation 3",
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Casey Hudson"
+    ]
+  },
+  {
+    "slug": "starcraft-ii-wings-of-liberty",
+    "titulo": "StarCraft II: Wings of Liberty",
+    "fecha_lanzamiento": "2010-07-27T00:00:00Z",
+    "wikidata_id": "Q239288",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/StarCraft_II:_Wings_of_Liberty",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/StarCraft_II:_Wings_of_Liberty",
+      "wikidata": "https://www.wikidata.org/wiki/Q239288"
+    },
+    "desarrolladores": [
+      "Blizzard Entertainment"
+    ],
+    "distribuidores": [
+      "Blizzard Entertainment"
+    ],
+    "generos": [
+      "estrategia en tiempo real",
+      "ciencia ficción militar"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "stellaris",
+    "titulo": "Stellaris",
+    "fecha_lanzamiento": "2016-05-09T00:00:00Z",
+    "wikidata_id": "Q20829312",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Stellaris",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Stellaris_(video_game)",
+      "wikidata": "https://www.wikidata.org/wiki/Q20829312"
+    },
+    "desarrolladores": [
+      "Development Studio"
+    ],
+    "distribuidores": [
+      "Paradox Interactive"
+    ],
+    "generos": [
+      "4X",
+      "juego de gran estrategia",
+      "estrategia en tiempo real",
+      "videojuego de ciencia ficción",
+      "space opera video game"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "Linux",
+      "macOS",
+      "PlayStation 4"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "no-man-s-sky",
+    "titulo": "No Man's Sky",
+    "fecha_lanzamiento": "2016-08-09T00:00:00Z",
+    "wikidata_id": "Q15297043",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/No_Man%27s_Sky",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/No_Man%27s_Sky",
+      "wikidata": "https://www.wikidata.org/wiki/Q15297043"
+    },
+    "desarrolladores": [
+      "Hello Games"
+    ],
+    "distribuidores": [
+      "Sony Interactive Entertainment",
+      "Hello Games"
+    ],
+    "generos": [
+      "videojuego de supervivencia",
+      "acción-aventura",
+      "videojuego de simulación espacial",
+      "videojuego de ciencia ficción"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows",
+      "Xbox Series X|S",
+      "macOS"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "outer-wilds",
+    "titulo": "Outer Wilds",
+    "fecha_lanzamiento": "2019-05-28T00:00:00Z",
+    "wikidata_id": "Q19631660",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Outer_Wilds",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Outer_Wilds",
+      "wikidata": "https://www.wikidata.org/wiki/Q19631660"
+    },
+    "desarrolladores": [
+      "Mobius Digital"
+    ],
+    "distribuidores": [],
+    "generos": [
+      "acción-aventura",
+      "videojuego de ciencia ficción",
+      "Metroidbrainia"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 4",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "subnautica",
+    "titulo": "Subnautica",
+    "fecha_lanzamiento": "2014-12-16T00:00:00Z",
+    "wikidata_id": "Q21039915",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Subnautica",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Subnautica",
+      "wikidata": "https://www.wikidata.org/wiki/Q21039915"
+    },
+    "desarrolladores": [
+      "Unknown Worlds Entertainment"
+    ],
+    "distribuidores": [
+      "Unknown Worlds Entertainment"
+    ],
+    "generos": [
+      "acción-aventura",
+      "videojuego de supervivencia",
+      "videojuego de aventura"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 4",
+      "Android",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Charlie Cleveland"
+    ]
+  },
+  {
+    "slug": "terraria",
+    "titulo": "Terraria",
+    "fecha_lanzamiento": "2011-05-16T00:00:00Z",
+    "wikidata_id": "Q332697",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Terraria",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Terraria",
+      "wikidata": "https://www.wikidata.org/wiki/Q332697"
+    },
+    "desarrolladores": [
+      "Engine Software",
+      "505 Games",
+      "Re-Logic"
+    ],
+    "distribuidores": [
+      "505 Games",
+      "Re-Logic",
+      "Pipeworks Studios",
+      "Spike Chunsoft"
+    ],
+    "generos": [
+      "acción-aventura",
+      "videojuego sandbox",
+      "videojuego de rol"
+    ],
+    "plataformas": [
+      "Windows Phone",
+      "Android",
+      "PlayStation Vita",
+      "PlayStation 3",
+      "Microsoft Windows",
+      "PlayStation 4",
+      "Nintendo Wii U",
+      "macOS",
+      "Linux",
+      "Nintendo 3DS",
+      "Gameband"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "disco-elysium",
+    "titulo": "Disco Elysium",
+    "fecha_lanzamiento": "2019-10-15T00:00:00Z",
+    "wikidata_id": "Q71693825",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Disco_Elysium",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Disco_Elysium",
+      "wikidata": "https://www.wikidata.org/wiki/Q71693825"
+    },
+    "desarrolladores": [
+      "ZA/UM"
+    ],
+    "distribuidores": [
+      "ZA/UM",
+      "Spike Chunsoft"
+    ],
+    "generos": [
+      "videojuego de rol",
+      "neo-noir video game",
+      "political video game"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 4",
+      "Xbox Series X|S",
+      "Android"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "bloodborne",
+    "titulo": "Bloodborne",
+    "fecha_lanzamiento": "2015-03-24T00:00:00Z",
+    "wikidata_id": "Q17154554",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Bloodborne",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Bloodborne",
+      "wikidata": "https://www.wikidata.org/wiki/Q17154554"
+    },
+    "desarrolladores": [
+      "FromSoftware",
+      "Japan Studio"
+    ],
+    "distribuidores": [
+      "Sony Interactive Entertainment"
+    ],
+    "generos": [
+      "videojuego de rol de acción",
+      "Soulslike",
+      "survival horror",
+      "dark fantasy video game"
+    ],
+    "plataformas": [
+      "PlayStation 4"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": [
+      "Hidetaka Miyazaki"
+    ]
+  },
+  {
+    "slug": "sekiro-shadows-die-twice",
+    "titulo": "Sekiro: Shadows Die Twice",
+    "fecha_lanzamiento": "2019-03-22T00:00:00Z",
+    "wikidata_id": "Q54906424",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice",
+      "wikidata": "https://www.wikidata.org/wiki/Q54906424"
+    },
+    "desarrolladores": [
+      "FromSoftware",
+      "Yoshitaka Suzuki"
+    ],
+    "distribuidores": [
+      "FromSoftware",
+      "Cubejoy"
+    ],
+    "generos": [
+      "acción-aventura",
+      "Soulslike",
+      "dark fantasy video game"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Hidetaka Miyazaki"
+    ]
+  },
+  {
+    "slug": "cuphead",
+    "titulo": "Cuphead",
+    "fecha_lanzamiento": "2017-09-29T00:00:00Z",
+    "wikidata_id": "Q18149495",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Cuphead",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Cuphead",
+      "wikidata": "https://www.wikidata.org/wiki/Q18149495"
+    },
+    "desarrolladores": [
+      "Studio MDHR"
+    ],
+    "distribuidores": [
+      "Studio MDHR"
+    ],
+    "generos": [
+      "videojuego de plataformas",
+      "run and gun"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 4"
+    ],
+    "modos_juego": [
+      "dos jugadores",
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "doom",
+    "titulo": "Doom",
+    "fecha_lanzamiento": "2016-05-13T00:00:00Z",
+    "wikidata_id": "Q513867",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Doom_(videojuego_de_2016)",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Doom_(2016_video_game)",
+      "wikidata": "https://www.wikidata.org/wiki/Q513867"
+    },
+    "desarrolladores": [
+      "id Software",
+      "Bethesda Game Studios"
+    ],
+    "distribuidores": [
+      "Bethesda Softworks"
+    ],
+    "generos": [
+      "disparos en primera persona"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "persona-5",
+    "titulo": "Persona 5",
+    "fecha_lanzamiento": "2016-09-15T00:00:00Z",
+    "wikidata_id": "Q15225985",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Persona_5",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Persona_5",
+      "wikidata": "https://www.wikidata.org/wiki/Q15225985"
+    },
+    "desarrolladores": [],
+    "distribuidores": [
+      "Deep Silver"
+    ],
+    "generos": [
+      "videojuego de rol"
+    ],
+    "plataformas": [
+      "PlayStation 3",
+      "PlayStation 4"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "final-fantasy-vii",
+    "titulo": "Final Fantasy VII",
+    "fecha_lanzamiento": "1997-01-31T00:00:00Z",
+    "wikidata_id": "Q214232",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Final_Fantasy_VII",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
+      "wikidata": "https://www.wikidata.org/wiki/Q214232"
+    },
+    "desarrolladores": [
+      "Square"
+    ],
+    "distribuidores": [
+      "Square",
+      "Square Enix"
+    ],
+    "generos": [
+      "videojuego de rol",
+      "videojuego ciberpunk"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "PlayStation 4",
+      "Android"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Yoshinori Kitase"
+    ]
+  },
+  {
+    "slug": "chrono-trigger",
+    "titulo": "Chrono Trigger",
+    "fecha_lanzamiento": "1995-03-11T00:00:00Z",
+    "wikidata_id": "Q761815",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Chrono_Trigger",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+      "wikidata": "https://www.wikidata.org/wiki/Q761815"
+    },
+    "desarrolladores": [
+      "Square"
+    ],
+    "distribuidores": [
+      "Square",
+      "Square Enix"
+    ],
+    "generos": [
+      "videojuego de rol",
+      "turn-based Japanese role-playing game",
+      "time travel video game",
+      "videojuego con personajes LGBT"
+    ],
+    "plataformas": [
+      "Super Nintendo Entertainment System",
+      "Nintendo DS",
+      "Android",
+      "Microsoft Windows",
+      "Wii",
+      "PlayStation Portable",
+      "PlayStation Vita",
+      "PlayStation 3"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": [
+      "Takashi Tokita",
+      "Yoshinori Kitase",
+      "Akihiko Matsui"
+    ]
+  },
+  {
+    "slug": "metroid-prime",
+    "titulo": "Metroid Prime",
+    "fecha_lanzamiento": "2002-11-18T00:00:00Z",
+    "wikidata_id": "Q1765733",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Metroid_Prime",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Metroid_Prime",
+      "wikidata": "https://www.wikidata.org/wiki/Q1765733"
+    },
+    "desarrolladores": [
+      "Retro Studios"
+    ],
+    "distribuidores": [
+      "Nintendo"
+    ],
+    "generos": [
+      "disparos en primera persona",
+      "metroidvania"
+    ],
+    "plataformas": [
+      "Nintendo GameCube",
+      "Wii"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "super-mario-odyssey",
+    "titulo": "Super Mario Odyssey",
+    "fecha_lanzamiento": "2017-10-27T00:00:00Z",
+    "wikidata_id": "Q28234671",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Super_Mario_Odyssey",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Super_Mario_Odyssey",
+      "wikidata": "https://www.wikidata.org/wiki/Q28234671"
+    },
+    "desarrolladores": [
+      "Nintendo"
+    ],
+    "distribuidores": [
+      "Nintendo"
+    ],
+    "generos": [
+      "3D platform game",
+      "collect-a-thon platformer"
+    ],
+    "plataformas": [],
+    "modos_juego": [
+      "un jugador",
+      "modo cooperativo",
+      "multijugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "civilization-vi",
+    "titulo": "Civilization VI",
+    "fecha_lanzamiento": "2016-10-21T00:00:00Z",
+    "wikidata_id": "Q24050047",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Civilization_VI",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Civilization_VI",
+      "wikidata": "https://www.wikidata.org/wiki/Q24050047"
+    },
+    "desarrolladores": [
+      "Firaxis Games"
+    ],
+    "distribuidores": [
+      "2K Games",
+      "Aspyr Media"
+    ],
+    "generos": [
+      "videojuego de estrategia por turnos",
+      "4X"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Linux",
+      "PlayStation 4",
+      "Android"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "multijugador en línea",
+      "modo cooperativo"
+    ],
+    "directores": [
+      "Sid Meier"
+    ]
+  },
+  {
+    "slug": "age-of-empires-ii-the-age-of-kings",
+    "titulo": "Age of Empires II: The Age of Kings",
+    "fecha_lanzamiento": "1999-09-27T00:00:00Z",
+    "wikidata_id": "Q34852",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Age_of_Empires_II:_The_Age_of_Kings",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Age_of_Empires_II",
+      "wikidata": "https://www.wikidata.org/wiki/Q34852"
+    },
+    "desarrolladores": [
+      "Hidden Path Entertainment"
+    ],
+    "distribuidores": [
+      "Microsoft",
+      "Konami"
+    ],
+    "generos": [
+      "estrategia en tiempo real",
+      "videojuego histórico"
+    ],
+    "plataformas": [
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "baldur-s-gate-iii",
+    "titulo": "Baldur's Gate III",
+    "fecha_lanzamiento": "2020-10-06T00:00:00Z",
+    "wikidata_id": "Q64441774",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Baldur%27s_Gate_III",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
+      "wikidata": "https://www.wikidata.org/wiki/Q64441774"
+    },
+    "desarrolladores": [
+      "Larian Studios"
+    ],
+    "distribuidores": [
+      "Larian Studios"
+    ],
+    "generos": [
+      "videojuego de rol"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Xbox Series X|S",
+      "Linux"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": [
+      "Swen Vincke"
+    ]
+  },
+  {
+    "slug": "cyberpunk-2077",
+    "titulo": "Cyberpunk 2077",
+    "fecha_lanzamiento": "2020-12-10T00:00:00Z",
+    "wikidata_id": "Q3182559",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Cyberpunk_2077",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Cyberpunk_2077",
+      "wikidata": "https://www.wikidata.org/wiki/Q3182559"
+    },
+    "desarrolladores": [
+      "CD Projekt RED"
+    ],
+    "distribuidores": [
+      "CD Projekt",
+      "Spike Chunsoft",
+      "Bandai Namco Entertainment",
+      "Warner Bros. Interactive Entertainment",
+      "CD Projekt RED",
+      "SoftKlab"
+    ],
+    "generos": [
+      "videojuego de rol de acción",
+      "videojuego ciberpunk",
+      "videojuego de ciencia ficción"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows",
+      "Xbox Series X|S",
+      "macOS"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador"
+    ],
+    "directores": [
+      "Adam Badowski",
+      "Mateusz Kanik"
+    ]
+  },
+  {
+    "slug": "death-stranding",
+    "titulo": "Death Stranding",
+    "fecha_lanzamiento": "2019-11-08T00:00:00Z",
+    "wikidata_id": "Q24666782",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Death_Stranding",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Death_Stranding",
+      "wikidata": "https://www.wikidata.org/wiki/Q24666782"
+    },
+    "desarrolladores": [
+      "Guerrilla Games"
+    ],
+    "distribuidores": [
+      "Sony Interactive Entertainment",
+      "505 Games"
+    ],
+    "generos": [
+      "videojuego de sigilo",
+      "videojuego de acción",
+      "videojuego de ciencia ficción",
+      "videojuego posapocalíptico",
+      "acción-aventura"
+    ],
+    "plataformas": [
+      "PlayStation 4",
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "modo cooperativo"
+    ],
+    "directores": [
+      "Hideo Kojima"
+    ]
+  },
+  {
+    "slug": "shadow-of-the-colossus",
+    "titulo": "Shadow of the Colossus",
+    "fecha_lanzamiento": "2005-10-18T00:00:00Z",
+    "wikidata_id": "Q846051",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Shadow_of_the_Colossus",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Shadow_of_the_Colossus",
+      "wikidata": "https://www.wikidata.org/wiki/Q846051"
+    },
+    "desarrolladores": [
+      "Team ICO"
+    ],
+    "distribuidores": [
+      "Sony Interactive Entertainment"
+    ],
+    "generos": [
+      "acción-aventura"
+    ],
+    "plataformas": [
+      "PlayStation 3"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Fumito Ueda"
+    ]
+  },
+  {
+    "slug": "bioshock",
+    "titulo": "BioShock",
+    "fecha_lanzamiento": "2007-08-21T00:00:00Z",
+    "wikidata_id": "Q57270",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/BioShock",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/BioShock",
+      "wikidata": "https://www.wikidata.org/wiki/Q57270"
+    },
+    "desarrolladores": [
+      "Irrational Games"
+    ],
+    "distribuidores": [
+      "2K Games"
+    ],
+    "generos": [
+      "disparos en primera persona",
+      "videojuego con personajes LGBT",
+      "videojuego de ciencia ficción"
+    ],
+    "plataformas": [
+      "PlayStation 3",
+      "Microsoft Windows",
+      "macOS",
+      "PlayStation 4"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": [
+      "Ken Levine"
+    ]
+  },
+  {
+    "slug": "ori-and-the-blind-forest",
+    "titulo": "Ori and the Blind Forest",
+    "fecha_lanzamiento": "2015-03-11T00:00:00Z",
+    "wikidata_id": "Q17513672",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Ori_and_the_Blind_Forest",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Ori_and_the_Blind_Forest",
+      "wikidata": "https://www.wikidata.org/wiki/Q17513672"
+    },
+    "desarrolladores": [
+      "Moon Studios"
+    ],
+    "distribuidores": [
+      "Xbox Game Studios"
+    ],
+    "generos": [
+      "acción-aventura",
+      "videojuego de plataformas",
+      "metroidvania"
+    ],
+    "plataformas": [
+      "Microsoft Windows"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "kerbal-space-program",
+    "titulo": "Kerbal Space Program",
+    "fecha_lanzamiento": "2015-04-27T00:00:00Z",
+    "wikidata_id": "Q1471545",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Kerbal_Space_Program",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Kerbal_Space_Program",
+      "wikidata": "https://www.wikidata.org/wiki/Q1471545"
+    },
+    "desarrolladores": [
+      "Squad"
+    ],
+    "distribuidores": [
+      "Squad",
+      "Take-Two Interactive",
+      "Private Division"
+    ],
+    "generos": [
+      "videojuego de simulación espacial",
+      "videojuego de simulación",
+      "videojuego no lineal",
+      "videojuego sandbox"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "PlayStation 4",
+      "macOS",
+      "Linux",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "ftl-faster-than-light",
+    "titulo": "FTL: Faster Than Light",
+    "fecha_lanzamiento": "2012-09-14T00:00:00Z",
+    "wikidata_id": "Q4308783",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/FTL:_Faster_Than_Light",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/FTL:_Faster_Than_Light",
+      "wikidata": "https://www.wikidata.org/wiki/Q4308783"
+    },
+    "desarrolladores": [
+      "Subset Games"
+    ],
+    "distribuidores": [
+      "Subset Games"
+    ],
+    "generos": [
+      "videojuego de estrategia",
+      "roguelite",
+      "videojuego de simulación espacial",
+      "videojuego de ciencia ficción",
+      "videojuego de mazmorras"
+    ],
+    "plataformas": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "modos_juego": [
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "homeworld",
+    "titulo": "Homeworld",
+    "fecha_lanzamiento": "1999-09-28T00:00:00Z",
+    "wikidata_id": "Q1116724",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Homeworld",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Homeworld",
+      "wikidata": "https://www.wikidata.org/wiki/Q1116724"
+    },
+    "desarrolladores": [],
+    "distribuidores": [],
+    "generos": [
+      "estrategia en tiempo real",
+      "videojuego de táctica en tiempo real",
+      "videojuego de simulación espacial",
+      "space opera video game",
+      "videojuego de simulación",
+      "videojuego de estrategia"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "eve-online",
+    "titulo": "EVE Online",
+    "fecha_lanzamiento": "2003-05-06T00:00:00Z",
+    "wikidata_id": "Q336177",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/EVE_Online",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Eve_Online",
+      "wikidata": "https://www.wikidata.org/wiki/Q336177"
+    },
+    "desarrolladores": [
+      "CCP Games",
+      "Simon & Schuster"
+    ],
+    "distribuidores": [
+      "CCP Games",
+      "Simon & Schuster",
+      "Atari"
+    ],
+    "generos": [
+      "videojuego de simulación espacial",
+      "videojuego de rol multijugador masivo en línea",
+      "space opera",
+      "videojuego multijugador masivo en línea",
+      "videojuego de rol",
+      "space trading and combat game",
+      "space opera video game"
+    ],
+    "plataformas": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "elite-dangerous",
+    "titulo": "Elite: Dangerous",
+    "fecha_lanzamiento": "2014-12-16T00:00:00Z",
+    "wikidata_id": "Q4980843",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Elite:_Dangerous",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Elite_Dangerous",
+      "wikidata": "https://www.wikidata.org/wiki/Q4980843"
+    },
+    "desarrolladores": [
+      "Frontier Developments"
+    ],
+    "distribuidores": [
+      "Frontier Developments"
+    ],
+    "generos": [
+      "videojuego de simulación espacial",
+      "videojuego multijugador masivo en línea",
+      "videojuego de ciencia ficción",
+      "space trading and combat game"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "PlayStation 4",
+      "macOS",
+      "Xbox Series X|S"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "0-a-d",
+    "titulo": "0 A.D.",
+    "fecha_lanzamiento": "2021-02-21T00:00:00Z",
+    "wikidata_id": "Q161234",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/0_A.D.",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/0_A.D._(video_game)",
+      "wikidata": "https://www.wikidata.org/wiki/Q161234"
+    },
+    "desarrolladores": [
+      "Stanislas Dolcini"
+    ],
+    "distribuidores": [],
+    "generos": [
+      "estrategia en tiempo real",
+      "videojuego histórico"
+    ],
+    "plataformas": [
+      "macOS",
+      "Linux",
+      "Microsoft Windows",
+      "Berkeley Software Distribution"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "supertuxkart",
+    "titulo": "SuperTuxKart",
+    "fecha_lanzamiento": "2004-01-01T00:00:00Z",
+    "wikidata_id": "Q971909",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/SuperTuxKart",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/SuperTuxKart",
+      "wikidata": "https://www.wikidata.org/wiki/Q971909"
+    },
+    "desarrolladores": [],
+    "distribuidores": [],
+    "generos": [
+      "carreras",
+      "videojuegos de karts",
+      "mascot racer"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Android",
+      "Linux"
+    ],
+    "modos_juego": [
+      "un jugador",
+      "multijugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "the-battle-for-wesnoth",
+    "titulo": "The Battle for Wesnoth",
+    "fecha_lanzamiento": "2003-06-18T00:00:00Z",
+    "wikidata_id": "Q214142",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/La_batalla_por_Wesnoth",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/The_Battle_for_Wesnoth",
+      "wikidata": "https://www.wikidata.org/wiki/Q214142"
+    },
+    "desarrolladores": [],
+    "distribuidores": [
+      "Axel Springer SE"
+    ],
+    "generos": [
+      "videojuego de estrategia por turnos"
+    ],
+    "plataformas": [
+      "Linux",
+      "macOS",
+      "Microsoft Windows",
+      "Mac OS Classic",
+      "Android"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "Hotseat (modo de juego)"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "openttd",
+    "titulo": "OpenTTD",
+    "fecha_lanzamiento": "2004-03-06T00:00:00Z",
+    "wikidata_id": "Q725120",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/OpenTTD",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/OpenTTD",
+      "wikidata": "https://www.wikidata.org/wiki/Q725120"
+    },
+    "desarrolladores": [],
+    "distribuidores": [],
+    "generos": [
+      "videojuego de simulación económica"
+    ],
+    "plataformas": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS",
+      "Android",
+      "Mac OS Classic"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "freeciv",
+    "titulo": "Freeciv",
+    "fecha_lanzamiento": "1996-01-05T00:00:00Z",
+    "wikidata_id": "Q424271",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Freeciv",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Freeciv",
+      "wikidata": "https://www.wikidata.org/wiki/Q424271"
+    },
+    "desarrolladores": [
+      "Freeciv Team"
+    ],
+    "distribuidores": [],
+    "generos": [
+      "videojuego de estrategia por turnos"
+    ],
+    "plataformas": [
+      "Linux",
+      "Microsoft Windows",
+      "macOS"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "modo cooperativo"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "warzone-2100",
+    "titulo": "Warzone 2100",
+    "fecha_lanzamiento": "1999-03-26T00:00:00Z",
+    "wikidata_id": "Q386632",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Warzone_2100",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Warzone_2100",
+      "wikidata": "https://www.wikidata.org/wiki/Q386632"
+    },
+    "desarrolladores": [
+      "Warzone 2100 Project"
+    ],
+    "distribuidores": [
+      "Eidos Interactive",
+      "Warzone 2100 Project",
+      "Suntendy Interactive Multimedia Co.,Ltd."
+    ],
+    "generos": [
+      "estrategia en tiempo real",
+      "videojuego de ciencia ficción",
+      "videojuego posapocalíptico",
+      "videojuego de estrategia"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "sistema operativo tipo Unix",
+      "Linux",
+      "FreeBSD",
+      "navegador web"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "jugador contra jugador"
+    ],
+    "directores": [
+      "Jim Bambra"
+    ]
+  },
+  {
+    "slug": "xonotic",
+    "titulo": "Xonotic",
+    "fecha_lanzamiento": "2011-09-08T00:00:00Z",
+    "wikidata_id": "Q596536",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Xonotic",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Xonotic",
+      "wikidata": "https://www.wikidata.org/wiki/Q596536"
+    },
+    "desarrolladores": [
+      "Team Xonotic"
+    ],
+    "distribuidores": [
+      "Team Xonotic"
+    ],
+    "generos": [
+      "disparos en primera persona"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "macOS",
+      "Linux"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador",
+      "deathmatch"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "hedgewars",
+    "titulo": "Hedgewars",
+    "fecha_lanzamiento": "2006-11-24T00:00:00Z",
+    "wikidata_id": "Q1353509",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Hedgewars",
+      "wikipedia_en": null,
+      "wikidata": "https://www.wikidata.org/wiki/Q1353509"
+    },
+    "desarrolladores": [],
+    "distribuidores": [],
+    "generos": [
+      "videojuego de estrategia",
+      "videojuego de artillería",
+      "videojuego de acción"
+    ],
+    "plataformas": [
+      "Microsoft Windows",
+      "sistema operativo tipo Unix",
+      "macOS",
+      "Android"
+    ],
+    "modos_juego": [
+      "multijugador",
+      "un jugador"
+    ],
+    "directores": []
+  },
+  {
+    "slug": "luanti",
+    "titulo": "Luanti",
+    "fecha_lanzamiento": "2010-10-01T00:00:00Z",
+    "wikidata_id": "Q89114416",
+    "fuentes": {
+      "wikipedia_es": "https://es.wikipedia.org/wiki/Luanti",
+      "wikipedia_en": "https://en.wikipedia.org/wiki/Luanti",
+      "wikidata": "https://www.wikidata.org/wiki/Q89114416"
+    },
+    "desarrolladores": [
+      "Luanti Team"
+    ],
+    "distribuidores": [],
+    "generos": [],
+    "plataformas": [
+      "Android",
+      "Linux",
+      "FreeBSD",
+      "OpenBSD",
+      "macOS",
+      "Microsoft Windows"
+    ],
+    "modos_juego": [],
+    "directores": []
+  }
+]
