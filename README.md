@@ -1,12 +1,106 @@
-# GameRAG - Plataforma NoSQL de Lore y Guías de Videojuegos
+# GameRAG: Plataforma multimodal de búsqueda y recomendación de videojuegos
 
-Proyecto para el curso de Bases de Datos NoSQL.
+Proyecto final de Bases de Datos No Relacionales (Universidad de Caldas).
+Sistema RAG sobre MongoDB Atlas con búsqueda semántica de texto (reseñas, jugabilidad,
+lore) y búsqueda de imágenes con CLIP.
 
-## Configuración del entorno
-1. Crear un entorno virtual e instalar dependencias:
-   pip install -r requirements.txt
-2. Configurar las credenciales de MongoDB Atlas en `.env`, por ejemplo:
-   `MONGO_URI=mongodb+srv://<usuario>:<contraseña>@<cluster>/`
-   También se puede definir `DB_NAME`; por defecto se usa `catalogo_videojuegos`.
-3. Ejecutar el script de inicialización:
-   python scripts/init_db.py
+## Stack
+
+| Elemento | Valor |
+|---|---|
+| Base de datos | MongoDB Atlas M0, MongoDB 8.0 |
+| Lenguaje / API | Python 3.12 + FastAPI |
+| Driver | pymongo 4.6+ |
+| Embeddings de texto | `paraphrase-multilingual-MiniLM-L12-v2` (384 dim., coseno, español e inglés) |
+| Embeddings de imagen | `clip-ViT-B-32` (512 dim., coseno) |
+| LLM | Groq API |
+
+## Estructura
+
+```
+app/
+  db.py          conexión compartida (lee .env)
+  chunking.py    estrategias fixed-size, sentence-aware y semantic
+  busqueda.py    $vectorSearch, $text, búsqueda de imágenes, registro de consultas
+scripts/
+  recolectar_datos.py  descarga el corpus de Wikipedia/Wikidata/Commons -> data/
+  init_db.py           colecciones + $jsonSchema + índices + índices vectoriales
+  ingest.py            chunking + embeddings + carga a MongoDB
+  verificar_db.py      evidencia: conteos, índices, validación y consultas de ejemplo
+data/
+  juegos.json                metadatos de cada juego (Wikidata)
+  documentos/documentos.json secciones de artículos clasificadas por tipo
+  imagenes.json              manifiesto de imágenes con autor y licencia
+  imagenes/                  archivos de imagen
+  consultas_prueba.json      las 10 consultas del experimento de chunking
+docs/evidencia/verificacion.md  salida de verificar_db.py
+```
+
+## Puesta en marcha
+
+```bash
+python -m venv venv
+venv\Scripts\activate            # Windows  (Linux/Mac: source venv/bin/activate)
+pip install -r requirements.txt
+copy .env.example .env           # completar MONGO_URI
+python scripts/descargar_modelos.py
+python scripts/init_db.py        # colecciones, validadores e índices (también los vectoriales)
+python scripts/ingest.py         # carga el corpus ya incluido en data/ (--reset para recargar)
+python scripts/verificar_db.py   # genera docs/evidencia/verificacion.md
+```
+
+`scripts/recolectar_datos.py` solo hace falta si se quiere regenerar `data/`.
+
+## Fuentes de datos y licencias
+
+| Fuente | Uso | Licencia |
+|---|---|---|
+| Wikipedia en español e inglés | Texto de los documentos (resumen, lore, jugabilidad, reseña/recepción, desarrollo) | CC BY-SA 4.0 |
+| Wikidata | Metadatos de juegos: desarrolladores, distribuidores, géneros, plataformas, fecha | CC0 |
+| Wikimedia Commons | Imágenes (capturas de juegos libres, logos, fotos) | Licencia libre de cada archivo; autor y licencia guardados en `imagenes` |
+
+Cada documento guarda la URL del artículo, el id de revisión y la licencia (`fuente`).
+Cada imagen guarda `url_origen`, `autor` y `licencia`. No se usan reseñas ni capturas de
+portales comerciales con derechos reservados.
+
+## Modelo de datos
+
+| Colección | Contenido | Relaciones |
+|---|---|---|
+| `juegos` | Ficha del juego: título, fecha de lanzamiento, desarrolladores, géneros, plataformas | — |
+| `documentos` | Una sección de texto (resumen, lore, jugabilidad, reseña, desarrollo) en un idioma | `juego_id` → juegos; `imagenes[]` → imagenes |
+| `chunks` | Fragmento vectorizado (384) con su estrategia; copia los campos de filtro | `doc_id` → documentos, `juego_id` → juegos |
+| `imagenes` | Imagen con embedding CLIP (512), autor y licencia | `juego_id` → juegos |
+| `usuarios` | Perfil + `historial_consultas` embebido (últimas 20, `$push` + `$slice`) | — |
+| `consultas` | Log de cada búsqueda: filtros, resultados con `score` y `rank`, latencia, respuesta LLM | `usuario_id` → usuarios |
+
+Los metadatos del juego viven una sola vez en `juegos`. Para que `$vectorSearch` pueda
+filtrar sin `$lookup`, cada chunk lleva una copia de `idioma`, `tipo`, `plataformas`,
+`generos` y `fecha` (fecha de lanzamiento del juego).
+
+## Índices
+
+| Colección | Índice | Campos |
+|---|---|---|
+| documentos | `idx_fecha_idioma` | `{fecha: 1, idioma: 1}` |
+| documentos | `idx_texto` | texto sobre `titulo` (peso 5) y `contenido_texto`; stemming según `idioma` |
+| documentos | `idx_juego_tipo_idioma` | `{juego_id: 1, tipo: 1, idioma: 1}` |
+| chunks | `idx_doc_estrategia` | `{doc_id: 1, estrategia_chunking: 1, chunk_index: 1}` |
+| chunks | `vector_index` (Vector Search) | `embedding` 384 coseno + filtros `estrategia_chunking`, `idioma`, `plataformas`, `generos`, `fecha`, `tipo`, `juego_id` |
+| imagenes | `vector_index_img` (Vector Search) | `embedding` 512 coseno + filtros `juego_id`, `etiquetas` |
+| imagenes | `idx_juego` | `{juego_id: 1}` |
+| juegos | `idx_slug` (único), `idx_plataforma_fecha` | |
+| usuarios | `idx_correo` (único) | |
+| consultas | `idx_usuario_fecha`, `idx_experimento` | |
+
+## Chunking
+
+| Estrategia | Parámetros |
+|---|---|
+| fixed-size | 256 tokens, traslape de 32 tokens |
+| sentence-aware | máx. 5 oraciones, traslape de 1 oración, máx. 256 tokens |
+| semantic | corte cuando la similitud coseno entre oraciones vecinas (con ventana ±1) < umbral; máx. 256 tokens |
+
+Los tokens se cuentan con el tokenizador del modelo de embeddings. El modelo trae
+`max_seq_length = 128`; se amplía a 258 (su arquitectura XLM-R admite 512 posiciones)
+para que lea completos los chunks de 256 tokens y no los trunque.
