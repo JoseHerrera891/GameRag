@@ -3,6 +3,5 @@ venv/
 .venv/
 __pycache__/
 *.pyc
-data/imagenes/*
-!data/imagenes/.gitkeep
 .DS_Store
+.cache_recoleccion/
