@@ -3,6 +3,7 @@ import time
 from datetime import datetime, timezone
 from functools import lru_cache
 
+import numpy as np
 from bson import ObjectId
 
 from app.db import CLIP_MODEL, EMBEDDING_MODEL
@@ -75,9 +76,14 @@ def buscar_texto(db, consulta, k=5, idioma=None):
 
 
 def buscar_imagenes(db, texto=None, imagen=None, k=5):
-    """RF-04: imágenes similares a partir de un texto o de una imagen (PIL) con CLIP."""
-    entrada = imagen if imagen is not None else texto
-    vector = modelo_clip().encode(entrada, normalize_embeddings=True).tolist()
+    """RF-04: imágenes similares a un texto, a una imagen (PIL) o a ambos (multimodal) con CLIP."""
+    clip = modelo_clip()
+    if texto and imagen is not None:
+        v = clip.encode(texto, normalize_embeddings=True) + clip.encode(imagen, normalize_embeddings=True)
+        vector = (v / np.linalg.norm(v)).tolist()
+    else:
+        entrada = imagen if imagen is not None else texto
+        vector = clip.encode(entrada, normalize_embeddings=True).tolist()
     return list(db.imagenes.aggregate([
         {"$vectorSearch": {"index": "vector_index_img", "path": "embedding",
                            "queryVector": vector, "numCandidates": max(50, k * 10), "limit": k}},
