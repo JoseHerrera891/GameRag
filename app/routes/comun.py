@@ -1,0 +1,52 @@
+"""Utilidades compartidas por las rutas."""
+from datetime import datetime
+
+from bson import ObjectId
+from fastapi import HTTPException
+
+from app.db import get_db
+
+
+def a_json(valor):
+    """Convierte ObjectId y fechas para que la respuesta sea JSON."""
+    if isinstance(valor, ObjectId):
+        return str(valor)
+    if isinstance(valor, datetime):
+        return valor.isoformat()
+    if isinstance(valor, dict):
+        return {k: a_json(v) for k, v in valor.items()}
+    if isinstance(valor, list):
+        return [a_json(v) for v in valor]
+    return valor
+
+
+def validar_usuario(usuario_id):
+    """Devuelve el usuario o lanza 400/404; None si no se envió usuario."""
+    if not usuario_id:
+        return None
+    if not ObjectId.is_valid(usuario_id):
+        raise HTTPException(400, "usuario_id no es un ObjectId válido")
+    usuario = get_db().usuarios.find_one({"_id": ObjectId(usuario_id)}, {"historial_consultas": 0})
+    if not usuario:
+        raise HTTPException(404, "Usuario no encontrado")
+    return usuario
+
+
+def lista(texto):
+    """'PC, Linux' -> ['PC', 'Linux']"""
+    return [t.strip() for t in texto.split(",") if t.strip()] if texto else None
+
+
+def fecha(texto):
+    if not texto:
+        return None
+    try:
+        return datetime.fromisoformat(texto)
+    except ValueError:
+        raise HTTPException(400, f"Fecha inválida: {texto} (usar AAAA-MM-DD)")
+
+
+def chunk_salida(c):
+    return {"chunk_id": str(c["_id"]), "doc_id": str(c["doc_id"]), "juego": c["juego"]["titulo"],
+            "tipo": c["tipo"], "idioma": c["idioma"], "estrategia": c["estrategia_chunking"],
+            "chunk_index": c["chunk_index"], "score": round(c["score"], 4), "texto": c["chunk_texto"]}
