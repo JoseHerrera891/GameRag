@@ -1,0 +1,1206 @@
+{
+  "modelo_llm": "openai/gpt-oss-120b",
+  "k": 5,
+  "respuestas": [
+    {
+      "consulta_prueba_id": "Q01",
+      "consulta": "¿Qué juegos de estrategia espacial permiten explorar la galaxia y gestionar un imperio?",
+      "estrategia": "fixed-size",
+      "respuesta": "Stellaris es un juego de gran estrategia espacial que permite explorar la galaxia y gestionar un imperio, combinando la colonización, la diplomacia y la administración de un imperio interestelar[1].",
+      "latencia_ms": 1334.1,
+      "consulta_id": "6b1892354e34d58f96c033f2",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.892
+        },
+        {
+          "rank": 2,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.8386
+        },
+        {
+          "rank": 3,
+          "juego": "Metroid Prime",
+          "tipo": "jugabilidad",
+          "score": 0.8244
+        },
+        {
+          "rank": 4,
+          "juego": "Outer Wilds",
+          "tipo": "lore",
+          "score": 0.8216
+        },
+        {
+          "rank": 5,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.8184
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q01",
+      "consulta": "¿Qué juegos de estrategia espacial permiten explorar la galaxia y gestionar un imperio?",
+      "estrategia": "sentence-aware",
+      "respuesta": "Los juegos de estrategia espacial que permiten explorar la galaxia y gestionar un imperio son **Stellaris**[1][2].",
+      "latencia_ms": 848.8,
+      "consulta_id": "6b1892374e34d58f96c033f3",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.8767
+        },
+        {
+          "rank": 2,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.8753
+        },
+        {
+          "rank": 3,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.8468
+        },
+        {
+          "rank": 4,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.838
+        },
+        {
+          "rank": 5,
+          "juego": "Doom",
+          "tipo": "resumen",
+          "score": 0.8365
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q01",
+      "consulta": "¿Qué juegos de estrategia espacial permiten explorar la galaxia y gestionar un imperio?",
+      "estrategia": "semantic",
+      "respuesta": "Los juegos de estrategia espacial que combinan la exploración de la galaxia con la gestión de un imperio son los de la serie **Stellaris**[3][1].",
+      "latencia_ms": 591.7,
+      "consulta_id": "6b1892394e34d58f96c033f4",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.8753
+        },
+        {
+          "rank": 2,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.8703
+        },
+        {
+          "rank": 3,
+          "juego": "Stellaris",
+          "tipo": "resumen",
+          "score": 0.8633
+        },
+        {
+          "rank": 4,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.8549
+        },
+        {
+          "rank": 5,
+          "juego": "No Man's Sky",
+          "tipo": "jugabilidad",
+          "score": 0.8328
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q02",
+      "consulta": "Explica la historia principal de Elden Ring y lo que ocurrió con el Círculo de Elden",
+      "estrategia": "fixed-size",
+      "respuesta": "Lo siento, pero el contexto proporcionado no contiene información sobre la historia principal de **Elden Ring** ni sobre lo que ocurrió con el **Círculo de Elden**. No puedo responder a la pregunta con los datos disponibles.",
+      "latencia_ms": 619.9,
+      "consulta_id": "6b18923b4e34d58f96c033f5",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Final Fantasy VII",
+          "tipo": "lore",
+          "score": 0.7353
+        },
+        {
+          "rank": 2,
+          "juego": "Super Mario Odyssey",
+          "tipo": "desarrollo",
+          "score": 0.7317
+        },
+        {
+          "rank": 3,
+          "juego": "Baldur's Gate III",
+          "tipo": "lore",
+          "score": 0.7286
+        },
+        {
+          "rank": 4,
+          "juego": "Cyberpunk 2077",
+          "tipo": "lore",
+          "score": 0.7285
+        },
+        {
+          "rank": 5,
+          "juego": "Cyberpunk 2077",
+          "tipo": "lore",
+          "score": 0.7272
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q02",
+      "consulta": "Explica la historia principal de Elden Ring y lo que ocurrió con el Círculo de Elden",
+      "estrategia": "sentence-aware",
+      "respuesta": "Elden Ring narra la caída del Círculo de Elden, la fuente de la gracia que sostiene el orden del mundo de las Tierras Intermedias. Tras su fragmentación, el poder del Círculo se dispersa y los semidioses (los “Semiluz”) compiten por reconstruirlo. El jugador, como uno de esos Semiluz, debe recorrer el extenso mundo abierto, derrotar a los señores que poseen fragmentos del Círculo y, al final, decidir el destino del propio Círculo de Elden.  \n\nSegún el lore, existen cuatro posibles desenlaces:  \n\n* **Era de la Fragilidad** – Si el Semiluz no se alía con nadie, el Círculo permanece fragmentado y las Tierras Intermedias continúan sin cambios, marcando la era por defecto del juego.  \n* **Era del Orden** – Al aliarse con la NPC Máscara Dorada, el Semiluz introduce la runa reparadora de la Orden Perfecta en el Círculo, iniciando una nueva era de orden.  \n* **Era de los nacidos en la oscuridad** – Al aliarse con Fia, se inserta la runa del Príncipe de la Muerte, creando una era dominada por la oscuridad.  \n* **Señor del Círculo** – En cuatro finales el Semiluz se convierte en el nuevo Señor del Círculo, manteniendo intacto el cuerpo fragmentado de Márika y dando origen a una nueva era bajo su dominio.  \n\nAsí, la historia principal gira en torno a la búsqueda del Semiluz para decidir qué tipo de futuro recibirá el Círculo de Elden y, con ello, el destino de todo el mundo. [1][3]",
+      "latencia_ms": 1469.5,
+      "consulta_id": "6b18923d4e34d58f96c033f6",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Elden Ring",
+          "tipo": "lore",
+          "score": 0.7894
+        },
+        {
+          "rank": 2,
+          "juego": "Elden Ring",
+          "tipo": "resena",
+          "score": 0.7714
+        },
+        {
+          "rank": 3,
+          "juego": "Elden Ring",
+          "tipo": "resumen",
+          "score": 0.7611
+        },
+        {
+          "rank": 4,
+          "juego": "Shadow of the Colossus",
+          "tipo": "lore",
+          "score": 0.7588
+        },
+        {
+          "rank": 5,
+          "juego": "Elden Ring",
+          "tipo": "desarrollo",
+          "score": 0.755
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q02",
+      "consulta": "Explica la historia principal de Elden Ring y lo que ocurrió con el Círculo de Elden",
+      "estrategia": "semantic",
+      "respuesta": "El contexto proporcionado no incluye detalles sobre la trama principal de Elden Ring ni sobre lo que ocurrió con el Círculo de Elden. Por lo tanto, no puedo ofrecer una explicación basada en la información disponible.",
+      "latencia_ms": 700.1,
+      "consulta_id": "6b18923f4e34d58f96c033f7",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Elden Ring",
+          "tipo": "resena",
+          "score": 0.7746
+        },
+        {
+          "rank": 2,
+          "juego": "Elden Ring",
+          "tipo": "resumen",
+          "score": 0.7586
+        },
+        {
+          "rank": 3,
+          "juego": "Elden Ring",
+          "tipo": "desarrollo",
+          "score": 0.757
+        },
+        {
+          "rank": 4,
+          "juego": "Red Dead Redemption 2",
+          "tipo": "lore",
+          "score": 0.7476
+        },
+        {
+          "rank": 5,
+          "juego": "Elden Ring",
+          "tipo": "resena",
+          "score": 0.747
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q03",
+      "consulta": "Juego de exploración espacial donde el sistema solar se reinicia en un bucle temporal cuando explota el sol",
+      "estrategia": "fixed-size",
+      "respuesta": "El juego que buscas es **Outer Wilds**. En él, el jugador explora un sistema solar que se reinicia cada 22 minutos cuando el sol local se convierte en una supernova, creando un bucle temporal que debe ser investigado para descubrir los misterios de los Nomai y del “Ojo del Universo”[1][2].",
+      "latencia_ms": 611.7,
+      "consulta_id": "6b1892414e34d58f96c033f8",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Outer Wilds",
+          "tipo": "lore",
+          "score": 0.8362
+        },
+        {
+          "rank": 2,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.8332
+        },
+        {
+          "rank": 3,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.814
+        },
+        {
+          "rank": 4,
+          "juego": "No Man's Sky",
+          "tipo": "jugabilidad",
+          "score": 0.7866
+        },
+        {
+          "rank": 5,
+          "juego": "Kerbal Space Program",
+          "tipo": "jugabilidad",
+          "score": 0.7829
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q03",
+      "consulta": "Juego de exploración espacial donde el sistema solar se reinicia en un bucle temporal cuando explota el sol",
+      "estrategia": "sentence-aware",
+      "respuesta": "El juego es **Outer Wilds**[1][2].",
+      "latencia_ms": 2811.0,
+      "consulta_id": "6b1892454e34d58f96c033f9",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Outer Wilds",
+          "tipo": "lore",
+          "score": 0.8479
+        },
+        {
+          "rank": 2,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.8412
+        },
+        {
+          "rank": 3,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.8126
+        },
+        {
+          "rank": 4,
+          "juego": "Kerbal Space Program",
+          "tipo": "jugabilidad",
+          "score": 0.7972
+        },
+        {
+          "rank": 5,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.796
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q03",
+      "consulta": "Juego de exploración espacial donde el sistema solar se reinicia en un bucle temporal cuando explota el sol",
+      "estrategia": "semantic",
+      "respuesta": "Outer Wilds es un juego de exploración espacial en el que el sistema solar se reinicia en un bucle temporal de 22 minutos cada vez que el sol local explota en una supernova[1][2].",
+      "latencia_ms": 7940.8,
+      "consulta_id": "6b18924e4e34d58f96c033fa",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Outer Wilds",
+          "tipo": "lore",
+          "score": 0.8479
+        },
+        {
+          "rank": 2,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.8412
+        },
+        {
+          "rank": 3,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.8206
+        },
+        {
+          "rank": 4,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.8173
+        },
+        {
+          "rank": 5,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.8041
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q04",
+      "consulta": "Videojuego de supervivencia bajo el agua en un planeta oceánico alienígena",
+      "estrategia": "fixed-size",
+      "respuesta": "El juego que encaja con esa descripción es **Subnautica**[2][3].",
+      "latencia_ms": 7931.3,
+      "consulta_id": "6b1892574e34d58f96c033fb",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Homeworld",
+          "tipo": "lore",
+          "score": 0.799
+        },
+        {
+          "rank": 2,
+          "juego": "Subnautica",
+          "tipo": "resumen",
+          "score": 0.7952
+        },
+        {
+          "rank": 3,
+          "juego": "Subnautica",
+          "tipo": "jugabilidad",
+          "score": 0.7904
+        },
+        {
+          "rank": 4,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.769
+        },
+        {
+          "rank": 5,
+          "juego": "No Man's Sky",
+          "tipo": "jugabilidad",
+          "score": 0.7688
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q04",
+      "consulta": "Videojuego de supervivencia bajo el agua en un planeta oceánico alienígena",
+      "estrategia": "sentence-aware",
+      "respuesta": "El juego que corresponde a esa descripción es **Subnautica**[1][2].",
+      "latencia_ms": 7850.0,
+      "consulta_id": "6b1892604e34d58f96c033fc",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Subnautica",
+          "tipo": "jugabilidad",
+          "score": 0.8141
+        },
+        {
+          "rank": 2,
+          "juego": "Subnautica",
+          "tipo": "jugabilidad",
+          "score": 0.8062
+        },
+        {
+          "rank": 3,
+          "juego": "Subnautica",
+          "tipo": "resumen",
+          "score": 0.7952
+        },
+        {
+          "rank": 4,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.7945
+        },
+        {
+          "rank": 5,
+          "juego": "Metroid Prime",
+          "tipo": "lore",
+          "score": 0.7917
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q04",
+      "consulta": "Videojuego de supervivencia bajo el agua en un planeta oceánico alienígena",
+      "estrategia": "semantic",
+      "respuesta": "El juego es **Subnautica**[1].",
+      "latencia_ms": 6859.3,
+      "consulta_id": "6b1892684e34d58f96c033fd",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Subnautica",
+          "tipo": "resumen",
+          "score": 0.8414
+        },
+        {
+          "rank": 2,
+          "juego": "Homeworld",
+          "tipo": "lore",
+          "score": 0.8008
+        },
+        {
+          "rank": 3,
+          "juego": "Subnautica",
+          "tipo": "jugabilidad",
+          "score": 0.7984
+        },
+        {
+          "rank": 4,
+          "juego": "Outer Wilds",
+          "tipo": "jugabilidad",
+          "score": 0.7945
+        },
+        {
+          "rank": 5,
+          "juego": "Metroid Prime",
+          "tipo": "lore",
+          "score": 0.7917
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q05",
+      "consulta": "¿Cómo funciona el combate con postura y desvíos en el juego del shinobi del Japón feudal?",
+      "estrategia": "fixed-size",
+      "respuesta": "El contexto proporcionado no incluye información sobre el sistema de combate con postura y desvíos del juego del shinobi del Japón feudal. No puedo responder a esa pregunta con los datos disponibles.",
+      "latencia_ms": 10094.8,
+      "consulta_id": "6b1892734e34d58f96c033fe",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "God of War",
+          "tipo": "jugabilidad",
+          "score": 0.7892
+        },
+        {
+          "rank": 2,
+          "juego": "Persona 5",
+          "tipo": "lore",
+          "score": 0.775
+        },
+        {
+          "rank": 3,
+          "juego": "The Battle for Wesnoth",
+          "tipo": "jugabilidad",
+          "score": 0.7711
+        },
+        {
+          "rank": 4,
+          "juego": "Sekiro: Shadows Die Twice",
+          "tipo": "lore",
+          "score": 0.7703
+        },
+        {
+          "rank": 5,
+          "juego": "Sekiro: Shadows Die Twice",
+          "tipo": "lore",
+          "score": 0.7692
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q05",
+      "consulta": "¿Cómo funciona el combate con postura y desvíos en el juego del shinobi del Japón feudal?",
+      "estrategia": "sentence-aware",
+      "respuesta": "El contexto proporcionado no contiene información sobre el sistema de combate con postura y desvíos del juego del shinobi del Japón feudal. No es posible responder la pregunta con los datos disponibles.",
+      "latencia_ms": 7047.0,
+      "consulta_id": "6b18927b4e34d58f96c033ff",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Sekiro: Shadows Die Twice",
+          "tipo": "lore",
+          "score": 0.8107
+        },
+        {
+          "rank": 2,
+          "juego": "Shadow of the Colossus",
+          "tipo": "desarrollo",
+          "score": 0.8027
+        },
+        {
+          "rank": 3,
+          "juego": "Sekiro: Shadows Die Twice",
+          "tipo": "lore",
+          "score": 0.8022
+        },
+        {
+          "rank": 4,
+          "juego": "Persona 5",
+          "tipo": "desarrollo",
+          "score": 0.7898
+        },
+        {
+          "rank": 5,
+          "juego": "God of War",
+          "tipo": "jugabilidad",
+          "score": 0.7886
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q05",
+      "consulta": "¿Cómo funciona el combate con postura y desvíos en el juego del shinobi del Japón feudal?",
+      "estrategia": "semantic",
+      "respuesta": "El contexto proporcionado no incluye información sobre el sistema de combate con postura y desvíos en Sekiro: Shadows Die Twice. No se dispone de datos suficientes para responder a la pregunta.",
+      "latencia_ms": 6907.9,
+      "consulta_id": "6b1892834e34d58f96c03400",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Sekiro: Shadows Die Twice",
+          "tipo": "resumen",
+          "score": 0.8077
+        },
+        {
+          "rank": 2,
+          "juego": "God of War",
+          "tipo": "jugabilidad",
+          "score": 0.8031
+        },
+        {
+          "rank": 3,
+          "juego": "Sekiro: Shadows Die Twice",
+          "tipo": "lore",
+          "score": 0.7956
+        },
+        {
+          "rank": 4,
+          "juego": "Cyberpunk 2077",
+          "tipo": "lore",
+          "score": 0.7924
+        },
+        {
+          "rank": 5,
+          "juego": "Persona 5",
+          "tipo": "desarrollo",
+          "score": 0.7901
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q06",
+      "consulta": "Juego de simulación de granja en el que heredas la parcela de tu abuelo en un pueblo",
+      "estrategia": "fixed-size",
+      "respuesta": "Stardew Valley[1][3]",
+      "latencia_ms": 7967.7,
+      "consulta_id": "6b18928c4e34d58f96c03401",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7913
+        },
+        {
+          "rank": 2,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7518
+        },
+        {
+          "rank": 3,
+          "juego": "Stardew Valley",
+          "tipo": "resumen",
+          "score": 0.7471
+        },
+        {
+          "rank": 4,
+          "juego": "Age of Empires II: The Age of Kings",
+          "tipo": "jugabilidad",
+          "score": 0.7421
+        },
+        {
+          "rank": 5,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7281
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q06",
+      "consulta": "Juego de simulación de granja en el que heredas la parcela de tu abuelo en un pueblo",
+      "estrategia": "sentence-aware",
+      "respuesta": "Stardew Valley[1][5]",
+      "latencia_ms": 5681.6,
+      "consulta_id": "6b1892934e34d58f96c03402",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.8307
+        },
+        {
+          "rank": 2,
+          "juego": "Age of Empires II: The Age of Kings",
+          "tipo": "jugabilidad",
+          "score": 0.7635
+        },
+        {
+          "rank": 3,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7476
+        },
+        {
+          "rank": 4,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7449
+        },
+        {
+          "rank": 5,
+          "juego": "Stardew Valley",
+          "tipo": "resumen",
+          "score": 0.7325
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q06",
+      "consulta": "Juego de simulación de granja en el que heredas la parcela de tu abuelo en un pueblo",
+      "estrategia": "semantic",
+      "respuesta": "Stardew Valley[1][2]",
+      "latencia_ms": 8815.1,
+      "consulta_id": "6b18929d4e34d58f96c03403",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stardew Valley",
+          "tipo": "resumen",
+          "score": 0.8038
+        },
+        {
+          "rank": 2,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7872
+        },
+        {
+          "rank": 3,
+          "juego": "Age of Empires II: The Age of Kings",
+          "tipo": "jugabilidad",
+          "score": 0.765
+        },
+        {
+          "rank": 4,
+          "juego": "Stardew Valley",
+          "tipo": "jugabilidad",
+          "score": 0.7532
+        },
+        {
+          "rank": 5,
+          "juego": "Cuphead",
+          "tipo": "lore",
+          "score": 0.7139
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q07",
+      "consulta": "¿Cómo fue la recepción de la crítica de Baldur's Gate 3 y qué premios ganó?",
+      "estrategia": "fixed-size",
+      "respuesta": "Baldur’s Gate III recibió una recepción muy positiva por parte de la crítica, logrando ventas masivas desde su lanzamiento y convirtiéndose en el juego más vendido en Steam y GOG.com durante el acceso anticipado. Además, fue elegido como el mejor juego del año 2023 en las cinco ceremonias de premios más importantes de la industria: The Game Awards, los Premios BAFTA, los D.I.C.E. Awards, los Game Developers Choice Awards y los Golden Joystick Awards[1].",
+      "latencia_ms": 8122.1,
+      "consulta_id": "6b1892a64e34d58f96c03404",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Baldur's Gate III",
+          "tipo": "resena",
+          "score": 0.7617
+        },
+        {
+          "rank": 2,
+          "juego": "Baldur's Gate III",
+          "tipo": "resumen",
+          "score": 0.7549
+        },
+        {
+          "rank": 3,
+          "juego": "Disco Elysium",
+          "tipo": "resena",
+          "score": 0.7491
+        },
+        {
+          "rank": 4,
+          "juego": "Cyberpunk 2077",
+          "tipo": "resena",
+          "score": 0.7427
+        },
+        {
+          "rank": 5,
+          "juego": "Hollow Knight",
+          "tipo": "resena",
+          "score": 0.7378
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q07",
+      "consulta": "¿Cómo fue la recepción de la crítica de Baldur's Gate 3 y qué premios ganó?",
+      "estrategia": "sentence-aware",
+      "respuesta": "Baldur’s Gate III recibió una acogida muy positiva por parte de la crítica, llegando a ser elegido como el mejor juego del año 2023 en las cinco ceremonias de premios más importantes de la industria: The Game Awards, los Premios BAFTA, los D.I.C.E. Awards, los Game Developers Choice Awards y los Golden Joystick Awards[1].",
+      "latencia_ms": 8184.2,
+      "consulta_id": "6b1892af4e34d58f96c03405",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Baldur's Gate III",
+          "tipo": "resena",
+          "score": 0.776
+        },
+        {
+          "rank": 2,
+          "juego": "Baldur's Gate III",
+          "tipo": "resumen",
+          "score": 0.7622
+        },
+        {
+          "rank": 3,
+          "juego": "Disco Elysium",
+          "tipo": "resena",
+          "score": 0.7503
+        },
+        {
+          "rank": 4,
+          "juego": "Baldur's Gate III",
+          "tipo": "desarrollo",
+          "score": 0.7457
+        },
+        {
+          "rank": 5,
+          "juego": "Cyberpunk 2077",
+          "tipo": "resena",
+          "score": 0.7406
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q07",
+      "consulta": "¿Cómo fue la recepción de la crítica de Baldur's Gate 3 y qué premios ganó?",
+      "estrategia": "semantic",
+      "respuesta": "Baldur’s Gate III recibió una recepción muy positiva por parte de la crítica, convirtiéndose en el juego más vendido en Steam y GOG.com el día de su lanzamiento de acceso anticipado y alcanzando 800 000 jugadores simultáneos en Steam en su tercer día, lo que reflejó unas ventas iniciales muy fuertes y una gran demanda que incluso provocó problemas técnicos en la plataforma[1]. Además, el juego fue coronado como el mejor juego del año 2023 en las cinco ceremonias de premios más importantes de la industria: The Game Awards, los Premios BAFTA, los D.I.C.E. Awards, los Game Developers Choice Awards y los Golden Joystick Awards[1].",
+      "latencia_ms": 5031.2,
+      "consulta_id": "6b1892b54e34d58f96c03406",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Baldur's Gate III",
+          "tipo": "resena",
+          "score": 0.776
+        },
+        {
+          "rank": 2,
+          "juego": "Baldur's Gate III",
+          "tipo": "lore",
+          "score": 0.7653
+        },
+        {
+          "rank": 3,
+          "juego": "Baldur's Gate III",
+          "tipo": "resumen",
+          "score": 0.7622
+        },
+        {
+          "rank": 4,
+          "juego": "Disco Elysium",
+          "tipo": "resena",
+          "score": 0.7512
+        },
+        {
+          "rank": 5,
+          "juego": "Bloodborne",
+          "tipo": "resena",
+          "score": 0.7396
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q08",
+      "consulta": "Juego para diseñar cohetes y poner naves en órbita con física realista",
+      "estrategia": "fixed-size",
+      "respuesta": "El contexto proporcionado no menciona ningún juego que permita diseñar cohetes y lanzar naves al órbita con una simulación de física realista. Por lo tanto, no puedo responder a la pregunta con la información disponible.",
+      "latencia_ms": 10904.2,
+      "consulta_id": "6b1892c14e34d58f96c03407",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.773
+        },
+        {
+          "rank": 2,
+          "juego": "Warzone 2100",
+          "tipo": "jugabilidad",
+          "score": 0.7642
+        },
+        {
+          "rank": 3,
+          "juego": "Half-Life 2",
+          "tipo": "resumen",
+          "score": 0.7615
+        },
+        {
+          "rank": 4,
+          "juego": "Xonotic",
+          "tipo": "jugabilidad",
+          "score": 0.7578
+        },
+        {
+          "rank": 5,
+          "juego": "Warzone 2100",
+          "tipo": "jugabilidad",
+          "score": 0.751
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q08",
+      "consulta": "Juego para diseñar cohetes y poner naves en órbita con física realista",
+      "estrategia": "sentence-aware",
+      "respuesta": "Kerbal Space Program es el juego que permite diseñar cohetes y poner naves en órbita usando una física realista basada en módulos prefabricados [1]",
+      "latencia_ms": 6877.1,
+      "consulta_id": "6b1892c94e34d58f96c03408",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Kerbal Space Program",
+          "tipo": "jugabilidad",
+          "score": 0.853
+        },
+        {
+          "rank": 2,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.7921
+        },
+        {
+          "rank": 3,
+          "juego": "Elite: Dangerous",
+          "tipo": "jugabilidad",
+          "score": 0.7717
+        },
+        {
+          "rank": 4,
+          "juego": "Warzone 2100",
+          "tipo": "jugabilidad",
+          "score": 0.7622
+        },
+        {
+          "rank": 5,
+          "juego": "Xonotic",
+          "tipo": "jugabilidad",
+          "score": 0.757
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q08",
+      "consulta": "Juego para diseñar cohetes y poner naves en órbita con física realista",
+      "estrategia": "semantic",
+      "respuesta": "El juego que permite diseñar cohetes y colocar naves en órbita con una física realista es **Kerbal Space Program**[1].",
+      "latencia_ms": 4868.3,
+      "consulta_id": "6b1892cf4e34d58f96c03409",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Kerbal Space Program",
+          "tipo": "jugabilidad",
+          "score": 0.853
+        },
+        {
+          "rank": 2,
+          "juego": "Stellaris",
+          "tipo": "jugabilidad",
+          "score": 0.8032
+        },
+        {
+          "rank": 3,
+          "juego": "Stellaris",
+          "tipo": "resumen",
+          "score": 0.7664
+        },
+        {
+          "rank": 4,
+          "juego": "Warzone 2100",
+          "tipo": "jugabilidad",
+          "score": 0.7658
+        },
+        {
+          "rank": 5,
+          "juego": "Half-Life 2",
+          "tipo": "desarrollo",
+          "score": 0.7597
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q09",
+      "consulta": "Which game follows a silent knight exploring the fallen insect kingdom of Hallownest?",
+      "estrategia": "fixed-size",
+      "respuesta": "The game is **Hollow Knight**[5].",
+      "latencia_ms": 10031.8,
+      "consulta_id": "6b1892da4e34d58f96c0340a",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Hollow Knight",
+          "tipo": "lore",
+          "score": 0.8048
+        },
+        {
+          "rank": 2,
+          "juego": "The Witcher 3: Wild Hunt",
+          "tipo": "lore",
+          "score": 0.7709
+        },
+        {
+          "rank": 3,
+          "juego": "Hollow Knight",
+          "tipo": "jugabilidad",
+          "score": 0.7696
+        },
+        {
+          "rank": 4,
+          "juego": "Hollow Knight",
+          "tipo": "desarrollo",
+          "score": 0.7647
+        },
+        {
+          "rank": 5,
+          "juego": "Hollow Knight",
+          "tipo": "jugabilidad",
+          "score": 0.7608
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q09",
+      "consulta": "Which game follows a silent knight exploring the fallen insect kingdom of Hallownest?",
+      "estrategia": "sentence-aware",
+      "respuesta": "Hollow Knight [1][4]",
+      "latencia_ms": 4722.5,
+      "consulta_id": "6b1892e04e34d58f96c0340b",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Hollow Knight",
+          "tipo": "jugabilidad",
+          "score": 0.8401
+        },
+        {
+          "rank": 2,
+          "juego": "Hollow Knight",
+          "tipo": "lore",
+          "score": 0.8385
+        },
+        {
+          "rank": 3,
+          "juego": "Hollow Knight",
+          "tipo": "desarrollo",
+          "score": 0.8202
+        },
+        {
+          "rank": 4,
+          "juego": "Hollow Knight",
+          "tipo": "resumen",
+          "score": 0.8137
+        },
+        {
+          "rank": 5,
+          "juego": "Cyberpunk 2077",
+          "tipo": "lore",
+          "score": 0.7976
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q09",
+      "consulta": "Which game follows a silent knight exploring the fallen insect kingdom of Hallownest?",
+      "estrategia": "semantic",
+      "respuesta": "Hollow Knight [1][2]",
+      "latencia_ms": 9176.7,
+      "consulta_id": "6b1892ea4e34d58f96c0340c",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Hollow Knight",
+          "tipo": "lore",
+          "score": 0.8157
+        },
+        {
+          "rank": 2,
+          "juego": "Hollow Knight",
+          "tipo": "jugabilidad",
+          "score": 0.7897
+        },
+        {
+          "rank": 3,
+          "juego": "Hollow Knight",
+          "tipo": "lore",
+          "score": 0.7808
+        },
+        {
+          "rank": 4,
+          "juego": "Elden Ring",
+          "tipo": "jugabilidad",
+          "score": 0.7766
+        },
+        {
+          "rank": 5,
+          "juego": "Hollow Knight",
+          "tipo": "jugabilidad",
+          "score": 0.7724
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q10",
+      "consulta": "Free and open-source real-time strategy game about ancient civilizations",
+      "estrategia": "fixed-size",
+      "respuesta": "0 A.D. es un juego de estrategia en tiempo real, gratuito y de código abierto, ambientado en civilizaciones antiguas[1].",
+      "latencia_ms": 7028.6,
+      "consulta_id": "6b1892f24e34d58f96c0340d",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "0 A.D.",
+          "tipo": "jugabilidad",
+          "score": 0.785
+        },
+        {
+          "rank": 2,
+          "juego": "OpenTTD",
+          "tipo": "jugabilidad",
+          "score": 0.7726
+        },
+        {
+          "rank": 3,
+          "juego": "Age of Empires II: The Age of Kings",
+          "tipo": "jugabilidad",
+          "score": 0.7679
+        },
+        {
+          "rank": 4,
+          "juego": "Freeciv",
+          "tipo": "resumen",
+          "score": 0.7583
+        },
+        {
+          "rank": 5,
+          "juego": "Homeworld",
+          "tipo": "resena",
+          "score": 0.7564
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q10",
+      "consulta": "Free and open-source real-time strategy game about ancient civilizations",
+      "estrategia": "sentence-aware",
+      "respuesta": "El juego es **0 A.D.**, un RTS gratuito y de código abierto centrado en civilizaciones antiguas[4].",
+      "latencia_ms": 3895.7,
+      "consulta_id": "6b1892f74e34d58f96c0340e",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Freeciv",
+          "tipo": "resumen",
+          "score": 0.8214
+        },
+        {
+          "rank": 2,
+          "juego": "Baldur's Gate III",
+          "tipo": "jugabilidad",
+          "score": 0.7931
+        },
+        {
+          "rank": 3,
+          "juego": "Freeciv",
+          "tipo": "lore",
+          "score": 0.7893
+        },
+        {
+          "rank": 4,
+          "juego": "0 A.D.",
+          "tipo": "jugabilidad",
+          "score": 0.785
+        },
+        {
+          "rank": 5,
+          "juego": "Bloodborne",
+          "tipo": "jugabilidad",
+          "score": 0.7827
+        }
+      ]
+    },
+    {
+      "consulta_prueba_id": "Q10",
+      "consulta": "Free and open-source real-time strategy game about ancient civilizations",
+      "estrategia": "semantic",
+      "respuesta": "0 A.D. es un juego de estrategia en tiempo real gratuito y de código abierto centrado en civilizaciones antiguas[4].",
+      "latencia_ms": 4817.5,
+      "consulta_id": "6b1892fd4e34d58f96c0340f",
+      "fuentes": [
+        {
+          "rank": 1,
+          "juego": "Baldur's Gate III",
+          "tipo": "jugabilidad",
+          "score": 0.8007
+        },
+        {
+          "rank": 2,
+          "juego": "Homeworld",
+          "tipo": "jugabilidad",
+          "score": 0.7931
+        },
+        {
+          "rank": 3,
+          "juego": "Age of Empires II: The Age of Kings",
+          "tipo": "jugabilidad",
+          "score": 0.7907
+        },
+        {
+          "rank": 4,
+          "juego": "0 A.D.",
+          "tipo": "jugabilidad",
+          "score": 0.785
+        },
+        {
+          "rank": 5,
+          "juego": "Bloodborne",
+          "tipo": "jugabilidad",
+          "score": 0.7827
+        }
+      ]
+    }
+  ]
+}
