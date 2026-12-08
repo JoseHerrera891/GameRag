@@ -37,13 +37,17 @@ def lista(texto):
     return [t.strip() for t in texto.split(",") if t.strip()] if texto else None
 
 
-def fecha(texto):
+def fecha(texto, fin_de_dia=False):
+    """'2020-12-31' -> datetime. Con fin_de_dia (para fecha_hasta) incluye todo ese día."""
     if not texto:
         return None
     try:
-        return datetime.fromisoformat(texto)
+        valor = datetime.fromisoformat(texto)
     except ValueError:
         raise HTTPException(400, f"Fecha inválida: {texto} (usar AAAA-MM-DD)")
+    if fin_de_dia and len(texto) == 10:
+        valor = valor.replace(hour=23, minute=59, second=59, microsecond=999000)
+    return valor
 
 
 def chunk_salida(c):

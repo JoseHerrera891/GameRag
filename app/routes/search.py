@@ -61,7 +61,7 @@ def search(  # sin async: FastAPI la ejecuta en un hilo aparte y no bloquea otra
                                  usuario_id=usuario_id, filtros=filtros)
     else:
         filtros = {"idioma": idioma, "plataformas": lista(plataformas), "generos": lista(generos),
-                   "tipo": tipo, "fecha_desde": fecha(fecha_desde), "fecha_hasta": fecha(fecha_hasta)}
+                   "tipo": tipo, "fecha_desde": fecha(fecha_desde), "fecha_hasta": fecha(fecha_hasta, fin_de_dia=True)}
         filtros = {c: v for c, v in filtros.items() if v}
         with Cronometro() as t:
             res = buscar_chunks(db, consulta, k=k, estrategia=estrategia, **filtros)

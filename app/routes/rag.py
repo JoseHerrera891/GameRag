@@ -32,7 +32,7 @@ def preguntar(p: PreguntaRAG):
     db = get_db()
     validar_usuario(p.usuario_id)
     filtros = {"idioma": p.idioma, "plataformas": p.plataformas, "generos": p.generos,
-               "tipo": p.tipo, "fecha_desde": fecha(p.fecha_desde), "fecha_hasta": fecha(p.fecha_hasta)}
+               "tipo": p.tipo, "fecha_desde": fecha(p.fecha_desde), "fecha_hasta": fecha(p.fecha_hasta, fin_de_dia=True)}
     filtros = {c: v for c, v in filtros.items() if v}
     try:
         with Cronometro() as t:
