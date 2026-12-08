@@ -22,11 +22,15 @@ app/
   db.py          conexión compartida (lee .env)
   chunking.py    estrategias fixed-size, sentence-aware y semantic
   busqueda.py    $vectorSearch, $text, búsqueda de imágenes, registro de consultas
+  rag.py         prompt con los chunks recuperados + llamada a Groq
+  main.py        aplicación FastAPI
+  routes/        endpoints /search, /rag y /users
 scripts/
   recolectar_datos.py  descarga el corpus de Wikipedia/Wikidata/Commons -> data/
   init_db.py           colecciones + $jsonSchema + índices + índices vectoriales
   ingest.py            chunking + embeddings + carga a MongoDB
   verificar_db.py      evidencia: conteos, índices, validación y consultas de ejemplo
+  evaluate.py          experimento de chunking con las 10 consultas de prueba
 data/
   juegos.json                metadatos de cada juego (Wikidata)
   documentos/documentos.json secciones de artículos clasificadas por tipo
@@ -50,6 +54,28 @@ python scripts/verificar_db.py   # genera docs/evidencia/verificacion.md
 ```
 
 `scripts/recolectar_datos.py` solo hace falta si se quiere regenerar `data/`.
+
+## API
+
+```bash
+uvicorn app.main:app --reload    # documentación interactiva en http://localhost:8000/docs
+```
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | `/search` | Formulario. `modo=vectorial` (chunks, con filtros `estrategia`, `idioma`, `plataformas`, `generos`, `tipo`, `fecha_desde`, `fecha_hasta`), `modo=texto` (índice `$text`) o `modo=imagen` (CLIP). Si se adjunta `imagen` busca imágenes similares; con `consulta` e `imagen` a la vez la búsqueda es multimodal. |
+| POST | `/rag` | JSON `{"pregunta", "k", "estrategia", ...filtros}`. Recupera los chunks y Groq responde citando las fuentes `[n]`. Requiere `GROQ_API_KEY`. |
+| GET | `/users` | Lista de usuarios (para obtener un `usuario_id`). |
+| GET | `/users/{id}/history` | Últimas 20 consultas del usuario. |
+| GET | `/health` | Estado de la conexión y conteo de colecciones. |
+
+Cada búsqueda se guarda en `consultas` y, si se envía `usuario_id`, en el historial del usuario.
+
+```bash
+curl -X POST localhost:8000/search -F "consulta=juego de terror en el espacio" -F idioma=es -F k=3
+curl -X POST localhost:8000/search -F "imagen=@data/imagenes/0-a-d_1.jpg" -F k=3
+curl -X POST localhost:8000/rag -H "Content-Type: application/json" -d '{"pregunta": "¿De qué trata Hollow Knight?"}'
+```
 
 ## Fuentes de datos y licencias
 
