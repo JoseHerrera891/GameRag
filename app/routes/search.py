@@ -13,7 +13,7 @@ router = APIRouter(tags=["búsqueda"])
 
 
 @router.post("/search")
-async def search(
+def search(  # sin async: FastAPI la ejecuta en un hilo aparte y no bloquea otras peticiones
     consulta: str | None = Form(None, description="Texto de la consulta"),
     modo: Literal["vectorial", "texto", "imagen"] = Form("vectorial"),
     imagen: UploadFile | None = File(None, description="Imagen para buscar imágenes similares"),
@@ -32,7 +32,7 @@ async def search(
     pil = None
     if imagen is not None and imagen.filename:
         try:
-            pil = Image.open(io.BytesIO(await imagen.read())).convert("RGB")
+            pil = Image.open(io.BytesIO(imagen.file.read())).convert("RGB")
         except Exception:
             raise HTTPException(400, "El archivo enviado no es una imagen válida")
         modo = "imagen"
