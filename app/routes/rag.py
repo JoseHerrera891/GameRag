@@ -2,7 +2,9 @@
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException
+from groq import APIError
 from pydantic import BaseModel, Field
+from pymongo.errors import PyMongoError
 
 from app import rag
 from app.busqueda import Cronometro, registrar_consulta
@@ -35,9 +37,11 @@ def preguntar(p: PreguntaRAG):
     try:
         with Cronometro() as t:
             chunks, respuesta = rag.responder(db, p.pregunta, k=p.k, estrategia=p.estrategia, **filtros)
-    except RuntimeError as e:
+    except RuntimeError as e:  # falta configuración (GROQ_API_KEY)
         raise HTTPException(503, str(e))
-    except Exception as e:
+    except PyMongoError as e:
+        raise HTTPException(503, f"Error en la búsqueda en MongoDB: {e}")
+    except APIError as e:
         raise HTTPException(502, f"Error al llamar al LLM: {e}")
     cid = registrar_consulta(db, p.pregunta, "rag", chunks, t.ms, p.k, usuario_id=p.usuario_id,
                              estrategia=p.estrategia, filtros=filtros, respuesta_llm=respuesta,
