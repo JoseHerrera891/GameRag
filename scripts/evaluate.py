@@ -28,7 +28,8 @@ def main():
     db = get_db()
     consultas = json.loads((RAIZ / "data" / "consultas_prueba.json").read_text(encoding="utf-8"))
     slugs = {j["_id"]: j["slug"] for j in db.juegos.find({}, {"slug": 1})}
-    db.consultas.delete_many({"consulta_prueba_id": {"$exists": True}})  # repetir el experimento
+    # repetir el experimento (las respuestas RAG de evaluar_rag.py no se tocan)
+    db.consultas.delete_many({"consulta_prueba_id": {"$exists": True}, "tipo_busqueda": "vectorial"})
     b.buscar_chunks(db, "calentamiento", k=1)  # carga el modelo antes de medir latencias
 
     filas, resumen = [], {e: {"hit": 0, "mrr": 0, "p": 0, "ms": 0} for e in ESTRATEGIAS}
