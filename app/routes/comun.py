@@ -1,5 +1,6 @@
 """Utilidades compartidas por las rutas."""
 from datetime import datetime
+from functools import lru_cache
 
 from bson import ObjectId
 from fastapi import HTTPException
@@ -37,8 +38,24 @@ def lista(texto):
     return [t.strip() for t in texto.split(",") if t.strip()] if texto else None
 
 
+@lru_cache
+def _valores(campo):
+    """Valores reales de un campo de `juegos`, indexados en minúscula."""
+    return {v.lower(): v for v in get_db().juegos.distinct(campo) if isinstance(v, str)}
+
+
+def normalizar(campo, valores):
+    """Quita espacios y corrige mayúsculas: 'linux ' -> 'Linux'. Los desconocidos se dejan igual."""
+    if not valores:
+        return None
+    reales = _valores(campo)
+    limpios = [v.strip() for v in valores if v and v.strip()]
+    return [reales.get(v.lower(), v) for v in limpios] or None
+
+
 def fecha(texto, fin_de_dia=False):
     """'2020-12-31' -> datetime. Con fin_de_dia (para fecha_hasta) incluye todo ese día."""
+    texto = (texto or "").strip()
     if not texto:
         return None
     try:

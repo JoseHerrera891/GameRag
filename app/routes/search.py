@@ -7,7 +7,7 @@ from PIL import Image
 
 from app.busqueda import Cronometro, buscar_chunks, buscar_imagenes, buscar_texto, registrar_consulta
 from app.db import get_db
-from app.routes.comun import a_json, chunk_salida, fecha, lista, validar_usuario
+from app.routes.comun import a_json, chunk_salida, fecha, lista, normalizar, validar_usuario
 
 router = APIRouter(tags=["búsqueda"])
 
@@ -28,6 +28,8 @@ def search(  # sin async: FastAPI la ejecuta en un hilo aparte y no bloquea otra
     usuario_id: str | None = Form(None),
 ):
     db = get_db()
+    consulta = consulta.strip() if consulta else None
+    usuario_id = usuario_id.strip() if usuario_id else None
     validar_usuario(usuario_id)
     pil = None
     if imagen is not None and imagen.filename:
@@ -60,7 +62,8 @@ def search(  # sin async: FastAPI la ejecuta en un hilo aparte y no bloquea otra
         cid = registrar_consulta(db, consulta, "texto", res, t.ms, k,
                                  usuario_id=usuario_id, filtros=filtros)
     else:
-        filtros = {"idioma": idioma, "plataformas": lista(plataformas), "generos": lista(generos),
+        filtros = {"idioma": idioma, "plataformas": normalizar("plataformas", lista(plataformas)),
+                   "generos": normalizar("generos", lista(generos)),
                    "tipo": tipo, "fecha_desde": fecha(fecha_desde), "fecha_hasta": fecha(fecha_hasta, fin_de_dia=True)}
         filtros = {c: v for c, v in filtros.items() if v}
         with Cronometro() as t:

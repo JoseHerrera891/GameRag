@@ -9,7 +9,7 @@ from pymongo.errors import PyMongoError
 from app import rag
 from app.busqueda import Cronometro, registrar_consulta
 from app.db import get_db
-from app.routes.comun import a_json, chunk_salida, fecha, validar_usuario
+from app.routes.comun import a_json, chunk_salida, fecha, normalizar, validar_usuario
 
 router = APIRouter(tags=["rag"])
 
@@ -30,8 +30,10 @@ class PreguntaRAG(BaseModel):
 @router.post("/rag")
 def preguntar(p: PreguntaRAG):
     db = get_db()
+    p.usuario_id = p.usuario_id.strip() if p.usuario_id else None
     validar_usuario(p.usuario_id)
-    filtros = {"idioma": p.idioma, "plataformas": p.plataformas, "generos": p.generos,
+    filtros = {"idioma": p.idioma, "plataformas": normalizar("plataformas", p.plataformas),
+               "generos": normalizar("generos", p.generos),
                "tipo": p.tipo, "fecha_desde": fecha(p.fecha_desde), "fecha_hasta": fecha(p.fecha_hasta, fin_de_dia=True)}
     filtros = {c: v for c, v in filtros.items() if v}
     try:
