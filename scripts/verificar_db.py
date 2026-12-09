@@ -184,10 +184,12 @@ def main():
     with redirect_stdout(salida):
         verificar(db)
     texto = salida.getvalue()
-    print(texto)
     destino = RAIZ / "docs" / "evidencia" / "verificacion.md"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(texto, encoding="utf-8")
+    # la consola de Windows puede no tener algunos caracteres (→); no debe fallar por eso
+    sys.stdout.reconfigure(errors="replace")
+    print(texto)
     print(f"\nReporte guardado en {destino.relative_to(RAIZ)}")
 
 
