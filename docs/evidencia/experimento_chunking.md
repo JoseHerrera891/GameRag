@@ -91,3 +91,48 @@ La latencia RAG incluye la búsqueda y la generación en Groq; la de recuperaci�
 | Q10 | sentence-aware | 0.50 | 5 | 5 | 5 | no | NO | La respuesta identifica correctamente el juego 0 A.D. basándose en el contexto proporcionado, cumpliendo con todos los criterios de la pregunta. |
 | Q10 | semantic | 0.50 | 5 | 5 | 5 | no | NO | La respuesta identifica correctamente el juego 0 A.D. y sus características clave (RTS, gratuito, código abierto, civilizaciones antiguas) basándose fielmente en el contexto proporcionado. |
 <!-- /calidad -->
+
+## Conclusión
+
+**sentence-aware es la mejor estrategia para GameRAG**, y es la que usa la API por defecto.
+
+- **Recuperación.** sentence-aware y semantic empatan (Hit@5 = 1.00, MRR = 0.93), mientras que
+  fixed-size queda atrás (Hit@5 = 0.80, MRR = 0.68). Cortar por número de tokens parte oraciones a la
+  mitad y mezcla temas en un mismo chunk, lo que diluye su embedding: en Q02, Q04 y Q08 el primer
+  resultado de fixed-size es de otro juego.
+- **Calidad de la respuesta.** Aquí sí se separan: sentence-aware obtiene la mejor cobertura (0.78),
+  corrección (4.2) y completitud (4.2), y es la que menos veces responde "no hay información" (1/10).
+  Recuperar el juego correcto no basta; el chunk tiene que contener el pasaje que responde, y los
+  bloques de 5 oraciones con solapamiento parecen conservar mejor ese pasaje completo. Una explicación
+  probable para semantic es que su umbral corta donde cambia el vocabulario aunque siga la misma idea,
+  y la oración de solapamiento de sentence-aware evita perder contexto en el borde.
+- **Fidelidad.** Las tres estrategias son fieles (4.7 a 5.0): cuando el contexto no alcanza, el
+  modelo lo dice en lugar de inventar. La única nota baja (Q02 con sentence-aware) es una respuesta
+  que añadió términos del juego que no estaban en los chunks.
+- **Costo.** sentence-aware genera más chunks (4146 frente a 3808 de semantic y 2589 de fixed-size),
+  es decir, más almacenamiento en Atlas; con este corpus la diferencia es pequeña y compensa la mejora.
+  semantic además necesita calcular embeddings de cada oración al dividir, lo que hace la ingesta más lenta.
+
+### Fallos que no dependen del chunking
+
+- **Q05 (combate de Sekiro)** falla con las tres estrategias. La sección de jugabilidad de Sekiro solo
+  existe en inglés y la consulta en español filtra por `idioma = es`, así que el pasaje correcto nunca
+  es candidato. Es un hueco del corpus; se resolvería quitando el filtro de idioma (el modelo de
+  embeddings es multilingüe) o agregando la fuente en español.
+- **Q10 (consulta en inglés)** se respondió en español con las tres estrategias, aunque los chunks
+  estaban en inglés. Es un problema del prompt, que está escrito en español; la consulta no tiene
+  palabras interrogativas y el modelo no detecta su idioma.
+- **Latencia.** La búsqueda tarda entre 0.1 y 0.2 s; la respuesta completa del RAG, entre 5 y 6.5 s.
+  Casi todo es la generación en Groq, que además limita las peticiones en el plan gratuito.
+
+### Limitaciones del experimento
+
+- Son solo 10 consultas, así que una consulta cambia el promedio en 0.1; las diferencias entre
+  sentence-aware y semantic son indicativas, no concluyentes.
+- La relevancia de la recuperación se midió por juego (un chunk cuenta si es del juego esperado), no
+  por pasaje. Por eso Hit@5 puede ser 1.00 aunque la respuesta diga que no hay información, como en Q05:
+  la métrica de cobertura y las notas del juez corrigen esa visión optimista.
+- El juez también es un LLM (`qwen/qwen3.8-27b`). Se usó un modelo distinto al que responde para
+  evitar que se califique a sí mismo, con temperatura 0, pero sus notas pueden tener sesgos; en una
+  primera corrida se equivocó al evaluar el idioma, por lo que ese criterio se pasó a una regla automática.
+- Solo se probó un umbral de semantic (0.75); otros valores (0.80 o 0.85) podrían cambiar su resultado.
