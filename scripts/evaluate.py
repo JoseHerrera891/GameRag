@@ -68,6 +68,10 @@ def main():
     print(texto)
     destino = RAIZ / "docs" / "evidencia" / "experimento_chunking.md"
     destino.parent.mkdir(parents=True, exist_ok=True)
+    # conserva lo que viene después: calidad de respuestas (tabla_calidad.py) y conclusión
+    previo = destino.read_text(encoding="utf-8") if destino.exists() else ""
+    if "<!-- calidad -->" in previo:
+        texto += "\n\n<!-- calidad -->" + previo.split("<!-- calidad -->", 1)[1].rstrip("\n")
     destino.write_text(texto + "\n", encoding="utf-8")
     print(f"\nResultados guardados en {destino.relative_to(RAIZ)} y en la colección consultas")
 
