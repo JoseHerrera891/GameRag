@@ -1,6 +1,6 @@
 # Verificación de la base de datos GameRAG
 
-- Fecha: 2026-12-07 22:52 UTC
+- Fecha: 2026-12-09 16:58 UTC
 - Servidor: MongoDB 8.0.40-patch-1d3ae863dea (Atlas, host `ac-te5utjg-shard-00-01…`)
 - Base de datos: `gamerag`
 
@@ -11,9 +11,9 @@
 | juegos | 52 | sí | _id_, idx_slug, idx_plataforma_fecha | - |
 | documentos | 512 | sí | _id_, idx_fecha_idioma, idx_texto, idx_juego_tipo_idioma | - |
 | chunks | 10543 | sí | _id_, idx_doc_estrategia | vector_index (READY) |
-| imagenes | 140 | sí | _id_, idx_juego | vector_index_img (READY) |
+| imagenes | 52 | sí | _id_, idx_juego | vector_index_img (READY) |
 | usuarios | 3 | sí | _id_, idx_correo | - |
-| consultas | 34 | sí | _id_, idx_usuario_fecha, idx_experimento | - |
+| consultas | 168 | sí | _id_, idx_usuario_fecha, idx_experimento | - |
 
 ## 2. Volumen del corpus
 
@@ -53,7 +53,7 @@
 
 ## 4. Patrón 1 / RF-01: búsqueda vectorial (sentence-aware, es)
 
-Consulta: *juegos de estrategia espacial con exploración de planetas* (133 ms)
+Consulta: *juegos de estrategia espacial con exploración de planetas* (170 ms)
 
 | # | Score | Juego | Tipo | Chunk |
 |---|---|---|---|---|
@@ -65,7 +65,7 @@ Consulta: *juegos de estrategia espacial con exploración de planetas* (133 ms)
 
 ## 5. RF-02: búsqueda vectorial con filtros (plataforma + fecha + idioma)
 
-Consulta: *historia oscura en un mundo de fantasía con jefes difíciles*, filtros: idioma=es, plataforma=PlayStation 4, fecha>=2015 (117 ms)
+Consulta: *historia oscura en un mundo de fantasía con jefes difíciles*, filtros: idioma=es, plataforma=PlayStation 4, fecha>=2015 (118 ms)
 
 | # | Score | Juego | Lanzamiento | ¿Tiene PS4? |
 |---|---|---|---|---|
@@ -87,31 +87,31 @@ Consulta: *historia oscura en un mundo de fantasía con jefes difíciles*, filtr
 
 ## 7. Patrón 3 / RF-04: búsqueda de imágenes con CLIP (texto → imagen)
 
-Consulta: *a spaceship flying in outer space* (145 ms)
+Consulta: *a spaceship flying in outer space* (167 ms)
 
 | # | Score | Juego | Archivo | Licencia |
 |---|---|---|---|---|
-| 1 | 0.638 | EVE Online | data/imagenes/eve-online_1.png | CC BY-SA 3.0 |
-| 2 | 0.637 | FTL: Faster Than Light | data/imagenes/ftl-faster-than-light_1.jpg | Public domain |
-| 3 | 0.635 | No Man's Sky | data/imagenes/no-man-s-sky_2.jpg | CC BY-SA 2.0 |
-| 4 | 0.632 | No Man's Sky | data/imagenes/no-man-s-sky_3.png | CC0 |
-| 5 | 0.631 | Elite: Dangerous | data/imagenes/elite-dangerous_1.png | CC BY-SA 4.0 |
+| 1 | 0.622 | Homeworld | data/imagenes/homeworld_1.png | Uso legítimo (portada o logo tomado de Wikipedia), con fines académicos |
+| 2 | 0.621 | Kerbal Space Program | data/imagenes/kerbal-space-program_1.png | Uso legítimo (portada o logo tomado de Wikipedia), con fines académicos |
+| 3 | 0.619 | Doom | data/imagenes/doom_1.png | Uso legítimo (portada o logo tomado de Wikipedia), con fines académicos |
+| 4 | 0.617 | StarCraft II: Wings of Liberty | data/imagenes/starcraft-ii-wings-of-liberty_1.png | Uso legítimo (portada o logo tomado de Wikipedia), con fines académicos |
+| 5 | 0.616 | No Man's Sky | data/imagenes/no-man-s-sky_1.png | Uso legítimo (portada o logo tomado de Wikipedia), con fines académicos |
 
 ## 8. Patrón 2: documento completo con su juego e imágenes ($lookup)
 
 - Documento: Elden Ring: Sinopsis (lore, es)
 - Juego: Elden Ring · Microsoft Windows, PlayStation 4, Xbox Series X|S
-- Imágenes: ['data/imagenes/elden-ring_1.jpg', 'data/imagenes/elden-ring_2.png', 'data/imagenes/elden-ring_3.jpg']
+- Imágenes: ['data/imagenes/elden-ring_1.png']
 - Fuente: https://es.wikipedia.org/wiki/Elden_Ring (CC BY-SA 4.0)
 
 ## 9. Patrón 4 / RF-06: historial embebido del usuario
 
 | Fecha | Tipo | Consulta |
 |---|---|---|
-| 2026-12-07 22:51 | imagen | a spaceship flying in outer space |
-| 2026-12-07 22:52 | vectorial | juegos de estrategia espacial con exploración de planetas |
-| 2026-12-07 22:52 | vectorial | historia oscura en un mundo de fantasía con jefes difíciles |
-| 2026-12-07 22:52 | texto | naves espaciales galaxia |
-| 2026-12-07 22:52 | imagen | a spaceship flying in outer space |
+| 2026-12-09 16:57 | imagen | a spaceship flying in outer space |
+| 2026-12-09 16:58 | vectorial | juegos de estrategia espacial con exploración de planetas |
+| 2026-12-09 16:58 | vectorial | historia oscura en un mundo de fantasía con jefes difíciles |
+| 2026-12-09 16:58 | texto | naves espaciales galaxia |
+| 2026-12-09 16:58 | imagen | a spaceship flying in outer space |
 
-Entradas en el historial: 8 (máximo 20, se recorta con $slice)
+Entradas en el historial: 20 (máximo 20, se recorta con $slice)
