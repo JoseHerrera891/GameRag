@@ -4,6 +4,8 @@ Proyecto final de Bases de Datos No Relacionales (Universidad de Caldas).
 Sistema RAG sobre MongoDB Atlas con búsqueda semántica de texto (reseñas, jugabilidad,
 lore) y búsqueda de imágenes con CLIP.
 
+**Informe final:** [docs/Informe_final_GameRAG.pdf](docs/Informe_final_GameRAG.pdf)
+
 ## Stack
 
 | Elemento | Valor |
@@ -42,13 +44,15 @@ data/
   imagenes.json              manifiesto de imágenes con autor y licencia
   imagenes/                  archivos de imagen
   consultas_prueba.json      las 10 consultas del experimento de chunking
-docs/evidencia/
-  verificacion.md          salida de verificar_db.py
-  experimento_chunking.md  recuperación, calidad de respuestas y conclusión
-  respuestas_rag.json      las 30 respuestas del experimento
-  calificaciones_rag.json  sus calificaciones
-  demo_api.md              salida de demo_api.py
-  consultas_imagen/        imágenes usadas como consulta en la demo
+docs/
+  Informe_final_GameRAG.pdf  informe final del proyecto
+  evidencia/
+    verificacion.md          salida de verificar_db.py
+    experimento_chunking.md  recuperación, calidad de respuestas y conclusión
+    respuestas_rag.json      las 30 respuestas del experimento
+    calificaciones_rag.json  sus calificaciones
+    demo_api.md              salida de demo_api.py
+    consultas_imagen/        imágenes usadas como consulta en la demo
 ```
 
 ## Puesta en marcha
