@@ -4,6 +4,7 @@ en docs/evidencia/demo_api.md.
 
 Cada sección va entre marcadores y se puede regenerar sola, sin tocar las demás:
   busqueda     búsqueda semántica y filtros híbridos (vector + plataforma + género + fecha)
+  imagenes     texto -> imagen, imagen -> imagen y multimodal (imagen + texto) con CLIP
   rag          RAG complejo: preguntas que combinan varios juegos y filtros
   estrategias  una misma consulta con fixed-size, sentence-aware y semantic
   historial    historial del usuario después de la demo
@@ -22,6 +23,7 @@ import requests
 RAIZ = Path(__file__).resolve().parent.parent
 API = "http://localhost:8000"
 SALIDA = RAIZ / "docs" / "evidencia" / "demo_api.md"
+CONSULTAS_IMG = RAIZ / "docs" / "evidencia" / "consultas_imagen"
 
 GENEROS_ESTRATEGIA = ["estrategia en tiempo real", "videojuego de estrategia",
                       "videojuego de estrategia por turnos", "4X"]
@@ -93,6 +95,96 @@ def seccion_busqueda(u):
     filas += [f"| {i} | {x['juego']} | {x['titulo']} | {x['tipo']} | {x['idioma']} | {x['score']:.3f} |"
               for i, x in enumerate(r["resultados"], 1)]
     s += [peticion("POST", "/search", datos), f"Latencia: {r['latencia_ms']} ms\n", "\n".join(filas) + "\n"]
+    return "\n".join(s)
+
+
+def buscar_imagen(datos, archivo=None):
+    files = None
+    if archivo:
+        files = {"imagen": (archivo, (CONSULTAS_IMG / archivo).read_bytes())}
+    r = requests.post(f"{API}/search", data={"modo": "imagen", **datos}, files=files)
+    r.raise_for_status()
+    return r.json()
+
+
+def miniatura(ruta, alto=70):
+    return f'<img src="{ruta}" height="{alto}">'
+
+
+def tabla_imagenes(resultados):
+    filas = ["| # | Imagen | Juego | Score |", "|---|---|---|---|"]
+    filas += [f"| {i} | {miniatura('../../' + r['ruta_archivo'], 50)} | {r['juego']} | {r['score']:.3f} |"
+              for i, r in enumerate(resultados, 1)]
+    return "\n".join(filas) + "\n"
+
+
+def marcar(juego, esperado):
+    return f"**{juego}**" if juego == esperado else juego
+
+
+def top(resultados, esperado):
+    return ", ".join(marcar(x["juego"], esperado) for x in resultados)
+
+
+def seccion_imagenes(u):
+    s = ["## Búsqueda de imágenes con CLIP (`POST /search`, `modo=imagen`)\n",
+         "La colección `imagenes` tiene una portada o logo por juego (52), con su embedding CLIP de 512 "
+         "dimensiones en el índice `vector_index_img`. CLIP pone textos e imágenes en el mismo espacio, "
+         "así que la consulta puede ser un texto, una imagen o las dos. Las imágenes de consulta no están "
+         "en la colección: son capturas y artes de Wikimedia Commons con licencia libre "
+         "(ver [consultas_imagen/fuentes.md](consultas_imagen/fuentes.md)).\n",
+         "### 1. Texto → imagen\n",
+         "Se describe lo que se quiere ver, sin nombrar el juego.\n"]
+    for consulta in ["underwater ocean diving", "red cowboy western", "a penguin driving a kart"]:
+        datos = {"consulta": consulta, "k": 3, "usuario_id": u["_id"]}
+        r = buscar_imagen(datos)
+        s += [peticion("POST", "/search", {"modo": "imagen", **datos}),
+              f"Latencia: {r['latencia_ms']} ms\n", tabla_imagenes(r["resultados"])]
+
+    s += ["### 2. Imagen → imagen\n",
+          "Se sube una imagen y se buscan las más parecidas. La consulta nunca es idéntica a la imagen "
+          "guardada: es otro logo, otra portada o una captura del juego.\n",
+          "| Imagen de consulta | Qué es | Top-1 | Score | Top-2 | Top-3 | ¿Acierta? |",
+          "|---|---|---|---|---|---|---|"]
+    casos = [("xonotic_2.png", "Icono antiguo de Xonotic", "Xonotic"),
+             ("kerbal-space-program_3.png", "Portada del disco de la banda sonora de Kerbal Space Program",
+              "Kerbal Space Program"),
+             ("luanti_2.jpg", "Captura de Luanti (Minetest)", "Luanti"),
+             ("warzone-2100_1.jpg", "Pantalla principal de Warzone 2100", "Warzone 2100"),
+             ("supertuxkart_1.png", "Captura de una carrera en SuperTuxKart", "SuperTuxKart")]
+    for archivo, que, esperado in casos:
+        r = buscar_imagen({"k": 3, "usuario_id": u["_id"]}, archivo)["resultados"]
+        acierto = "sí" if r[0]["juego"] == esperado else "no"
+        s.append(f"| {miniatura('consultas_imagen/' + archivo)} | {que} | {marcar(r[0]['juego'], esperado)} | "
+                 f"{r[0]['score']:.3f} | {marcar(r[1]['juego'], esperado)} | {marcar(r[2]['juego'], esperado)} "
+                 f"| {acierto} |")
+    s += ["",
+          "En negrita el juego correcto. Los cuatro primeros encuentran su juego en el primer lugar. La captura de SuperTuxKart no: la base solo tiene el logo "
+          "del juego, que no se parece a una carrera, y CLIP la acerca a la portada colorida de Super Mario "
+          "Odyssey. Con una sola imagen por juego, una captura de gameplay solo acierta si se parece a la "
+          "portada o al logo guardado.\n",
+          "### 3. Multimodal: imagen sola frente a imagen + texto\n",
+          "Con imagen y texto, la API suma los dos vectores CLIP normalizados y busca con el resultado. El "
+          "texto corrige los casos en que la imagen sola falla.\n",
+          "| Imagen de consulta | Texto agregado | Solo imagen (top-3) | Imagen + texto (top-3) |",
+          "|---|---|---|---|"]
+    multimodal = [("celeste_2.png", "pixel art mountain climbing platformer", "Celeste"),
+                  ("supertuxkart_1.png", "open source kart racing game with Tux the penguin", "SuperTuxKart"),
+                  ("0-a-d_1.jpg", "ancient civilizations real-time strategy", "0 A.D.")]
+
+    for archivo, texto, esperado in multimodal:
+        sola = buscar_imagen({"k": 3, "usuario_id": u["_id"]}, archivo)["resultados"]
+        mixta = buscar_imagen({"consulta": texto, "k": 3, "usuario_id": u["_id"]}, archivo)["resultados"]
+        s.append(f"| {miniatura('consultas_imagen/' + archivo)} | {texto} | {top(sola, esperado)} | "
+                 f"{top(mixta, esperado)} |")
+    s += ["",
+          "En negrita el juego correcto. Con la portada de Celeste, la imagen sola pone primero a Stellaris "
+          "(otra portada con montañas y cielo) y el texto sube Celeste al primer lugar. En SuperTuxKart y "
+          "0 A.D. el juego correcto no estaba en el top-3 y con el texto entra al segundo lugar.\n",
+          "Ejemplo de la petición multimodal (`multipart/form-data`):\n",
+          "```bash\ncurl -X POST localhost:8000/search -F modo=imagen -F k=3 \\\n"
+          "  -F \"imagen=@docs/evidencia/consultas_imagen/celeste_2.png\" \\\n"
+          "  -F \"consulta=pixel art mountain climbing platformer\"\n```\n"]
     return "\n".join(s)
 
 
@@ -168,9 +260,9 @@ def seccion_historial(u):
         peticion("GET", f"/users/{u['_id']}/history", {}).replace("{}\n", ""), "\n".join(filas) + "\n"])
 
 
-SECCIONES = {"busqueda": seccion_busqueda, "rag": seccion_rag, "estrategias": seccion_estrategias,
+SECCIONES = {"busqueda": seccion_busqueda, "imagenes": seccion_imagenes, "rag": seccion_rag, "estrategias": seccion_estrategias,
              "historial": seccion_historial}
-ORDEN = ["busqueda", "imagenes", "rag", "estrategias", "historial"]  # imagenes: pendiente
+ORDEN = ["busqueda", "imagenes", "rag", "estrategias", "historial"]
 
 
 def main():
