@@ -34,6 +34,7 @@ scripts/
   evaluar_rag.py       genera la respuesta del RAG para cada consulta y estrategia
   calificar_rag.py     califica esas respuestas (cobertura + juez LLM)
   tabla_calidad.py     agrega la tabla de calidad a experimento_chunking.md
+  analisis_chunks.py   cantidad y longitud promedio de los chunks por estrategia
   demo_api.py          evidencia de la demo: llama a la API y guarda las respuestas
 data/
   juegos.json                metadatos de cada juego (Wikidata)
@@ -148,6 +149,7 @@ python scripts/evaluate.py        # recuperación: Hit@5, MRR y Precision@5 por 
 python scripts/evaluar_rag.py     # 10 consultas x 3 estrategias = 30 respuestas del RAG
 python scripts/calificar_rag.py   # cobertura, abstenciones, idioma y notas del juez (1 a 5)
 python scripts/tabla_calidad.py   # agrega la tabla de calidad a experimento_chunking.md
+python scripts/analisis_chunks.py # cantidad y longitud promedio de los chunks
 python scripts/demo_api.py        # con la API corriendo: genera docs/evidencia/demo_api.md
 ```
 
