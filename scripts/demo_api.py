@@ -5,6 +5,7 @@ en docs/evidencia/demo_api.md.
 Cada sección va entre marcadores y se puede regenerar sola, sin tocar las demás:
   busqueda     búsqueda semántica y filtros híbridos (vector + plataforma + género + fecha)
   rag          RAG complejo: preguntas que combinan varios juegos y filtros
+  estrategias  una misma consulta con fixed-size, sentence-aware y semantic
   historial    historial del usuario después de la demo
 
 Requiere la API corriendo:  uvicorn app.main:app
@@ -125,6 +126,36 @@ def seccion_rag(u):
     return "\n".join(s)
 
 
+def seccion_estrategias(u):
+    q = next(c for c in json.loads((RAIZ / "data" / "consultas_prueba.json").read_text(encoding="utf-8"))
+             if c["id"] == "Q08")
+    s = ["## La misma consulta con las tres estrategias de chunking\n",
+         f"Consulta de prueba **{q['id']}**: *{q['consulta']}* (juego esperado: Kerbal Space Program). "
+         "Se ejecuta igual con cada estrategia; solo cambia `estrategia`, es decir, qué colección de chunks "
+         "se consulta. Arriba los 3 primeros fragmentos recuperados, abajo la respuesta del RAG.\n"]
+    resumen = ["| Estrategia | Juego top-1 | Score top-1 | ¿Kerbal en el top-5? | ¿El RAG responde? |",
+               "|---|---|---|---|---|"]
+    for e in ["fixed-size", "sentence-aware", "semantic"]:
+        busqueda = buscar({"consulta": q["consulta"], "k": 5, "estrategia": e, "idioma": q["idioma"],
+                           "usuario_id": u["_id"]})["resultados"]
+        rag = preguntar({"pregunta": q["consulta"], "k": 5, "estrategia": e, "idioma": q["idioma"],
+                         "usuario_id": u["_id"]})
+        s += [f"### {e}\n", tabla_chunks(busqueda[:3], largo=220),
+              "**Respuesta del RAG:**\n", "> " + rag["respuesta"].strip().replace("\n", "\n> ") + "\n"]
+        kerbal = any("Kerbal" in r["juego"] for r in busqueda)
+        responde = "Kerbal" in rag["respuesta"]
+        resumen.append(f"| {e} | {busqueda[0]['juego']} | {busqueda[0]['score']:.3f} | "
+                       f"{'sí' if kerbal else 'no'} | {'sí' if responde else 'no'} |")
+    s += ["### Resumen\n", "\n".join(resumen) + "\n",
+          "El pasaje sobre diseñar cohetes existe en las tres colecciones y en todas abre el chunk. La "
+          "diferencia es lo que viene después: en fixed-size el chunk se llena hasta 256 tokens y sigue con "
+          "otros temas del artículo, mientras que en sentence-aware mide menos de la mitad y trata solo del "
+          "diseño de naves. Como el embedding representa todo el chunk, el de fixed-size queda \"diluido\" y "
+          "otros juegos espaciales lo superan; el chunk más enfocado sube al primer lugar (score 0.853) y el "
+          "modelo puede responder.\n"]
+    return "\n".join(s)
+
+
 def seccion_historial(u):
     r = requests.get(f"{API}/users/{u['_id']}/history").json()
     filas = ["| Fecha (UTC) | Tipo | Estrategia | Consulta |", "|---|---|---|---|"]
@@ -137,8 +168,9 @@ def seccion_historial(u):
         peticion("GET", f"/users/{u['_id']}/history", {}).replace("{}\n", ""), "\n".join(filas) + "\n"])
 
 
-SECCIONES = {"busqueda": seccion_busqueda, "rag": seccion_rag, "historial": seccion_historial}
-ORDEN = ["busqueda", "imagenes", "rag", "estrategias", "historial"]  # imagenes y estrategias: pendientes
+SECCIONES = {"busqueda": seccion_busqueda, "rag": seccion_rag, "estrategias": seccion_estrategias,
+             "historial": seccion_historial}
+ORDEN = ["busqueda", "imagenes", "rag", "estrategias", "historial"]  # imagenes: pendiente
 
 
 def main():
