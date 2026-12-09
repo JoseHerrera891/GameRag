@@ -13,7 +13,7 @@ lore) y búsqueda de imágenes con CLIP.
 | Driver | pymongo 4.6+ |
 | Embeddings de texto | `paraphrase-multilingual-MiniLM-L12-v2` (384 dim., coseno, español e inglés) |
 | Embeddings de imagen | `clip-ViT-B-32` (512 dim., coseno) |
-| LLM | Groq API |
+| LLM | Groq API: `openai/gpt-oss-120b` para responder y `qwen/qwen3.8-27b` como juez en la evaluación |
 
 ## Estructura
 
@@ -31,13 +31,22 @@ scripts/
   ingest.py            chunking + embeddings + carga a MongoDB
   verificar_db.py      evidencia: conteos, índices, validación y consultas de ejemplo
   evaluate.py          experimento de chunking con las 10 consultas de prueba
+  evaluar_rag.py       genera la respuesta del RAG para cada consulta y estrategia
+  calificar_rag.py     califica esas respuestas (cobertura + juez LLM)
+  tabla_calidad.py     agrega la tabla de calidad a experimento_chunking.md
+  demo_api.py          evidencia de la demo: llama a la API y guarda las respuestas
 data/
   juegos.json                metadatos de cada juego (Wikidata)
   documentos/documentos.json secciones de artículos clasificadas por tipo
   imagenes.json              manifiesto de imágenes con autor y licencia
   imagenes/                  archivos de imagen
   consultas_prueba.json      las 10 consultas del experimento de chunking
-docs/evidencia/verificacion.md  salida de verificar_db.py
+docs/evidencia/
+  verificacion.md          salida de verificar_db.py
+  experimento_chunking.md  recuperación, calidad de respuestas y conclusión
+  respuestas_rag.json      las 30 respuestas del experimento
+  calificaciones_rag.json  sus calificaciones
+  demo_api.md              salida de demo_api.py
 ```
 
 ## Puesta en marcha
@@ -130,3 +139,29 @@ filtrar sin `$lookup`, cada chunk lleva una copia de `idioma`, `tipo`, `platafor
 Los tokens se cuentan con el tokenizador del modelo de embeddings. El modelo trae
 `max_seq_length = 128`; se amplía a 258 (su arquitectura XLM-R admite 512 posiciones)
 para que lea completos los chunks de 256 tokens y no los trunque.
+
+## Experimento y evidencias
+
+```bash
+python scripts/evaluate.py        # recuperación: Hit@5, MRR y Precision@5 por estrategia
+python scripts/evaluar_rag.py     # 10 consultas x 3 estrategias = 30 respuestas del RAG
+python scripts/calificar_rag.py   # cobertura, abstenciones, idioma y notas del juez (1 a 5)
+python scripts/tabla_calidad.py   # agrega la tabla de calidad a experimento_chunking.md
+python scripts/demo_api.py        # con la API corriendo: genera docs/evidencia/demo_api.md
+```
+
+Todas las ejecuciones quedan también en la colección `consultas` (con `consulta_prueba_id`,
+`metricas` y, en las de RAG, `respuesta_llm`).
+
+Resumen (k = 5, 10 consultas; detalle en
+[experimento_chunking.md](docs/evidencia/experimento_chunking.md)):
+
+| Estrategia | Hit@5 | MRR | Cobertura | Correcta (1-5) | Fiel (1-5) | Completa (1-5) |
+|---|---|---|---|---|---|---|
+| fixed-size | 0.80 | 0.68 | 0.58 | 3.6 | 5.0 | 3.5 |
+| **sentence-aware** | **1.00** | **0.93** | **0.78** | **4.2** | 4.7 | **4.2** |
+| semantic | 1.00 | 0.93 | 0.68 | 3.9 | 5.0 | 3.9 |
+
+sentence-aware da las mejores respuestas y es la estrategia por defecto de la API. Ejemplos
+reales de búsqueda semántica, filtros híbridos, RAG complejo y la misma consulta con las tres
+estrategias en [demo_api.md](docs/evidencia/demo_api.md).
