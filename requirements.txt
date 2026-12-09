@@ -10,4 +10,5 @@ pillow
 langchain-text-splitters
 nltk
 groq
+requests
 numpy
