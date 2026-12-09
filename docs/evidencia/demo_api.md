@@ -1,6 +1,6 @@
 # Demo de la API de GameRAG
 
-Salida real de `scripts/demo_api.py` contra la API local y MongoDB Atlas (última ejecución: 2026-12-08 19:19). Los fragmentos se recortan para leerlos.
+Salida real de `scripts/demo_api.py` contra la API local y MongoDB Atlas (última ejecución: 2026-12-08 19:30). Los fragmentos se recortan para leerlos.
 
 <!-- seccion:busqueda -->
 ## Búsqueda semántica y filtros híbridos (`POST /search`)
@@ -243,6 +243,59 @@ Modelo: `openai/gpt-oss-120b` · estrategia: `sentence-aware` · latencia: 778.4
 
 <!-- /seccion -->
 
+<!-- seccion:estrategias -->
+## La misma consulta con las tres estrategias de chunking
+
+Consulta de prueba **Q08**: *Juego para diseñar cohetes y poner naves en órbita con física realista* (juego esperado: Kerbal Space Program). Se ejecuta igual con cada estrategia; solo cambia `estrategia`, es decir, qué colección de chunks se consulta. Arriba los 3 primeros fragmentos recuperados, abajo la respuesta del RAG.
+
+### fixed-size
+
+| # | Juego | Tipo | Idioma | Score | Fragmento |
+|---|---|---|---|---|---|
+| 1 | Stellaris | jugabilidad | es | 0.773 | Stellaris es un juego de gran estrategia en tiempo real ambientado en el espacio en el año 2200. Los jugadores controlan naves espaciales y los buques de investigación, entre otras cosas. El combate se centra más en la p… |
+| 2 | Warzone 2100 | jugabilidad | es | 0.764 | El juego es totalmente 3D, mapeado sobre un grid; los vehículos se mueven por el mapa adecuándose a las irregularidades del terreno, y los proyectiles pueden ser bloqueados realisticamente por montículos y cerros. La cám… |
+| 3 | Half-Life 2 | resumen | es | 0.761 | jugador que combina combate, exploración, resolución de acertijos, plataformas y secuencias guionizadas. El juego incorpora un sistema de física basado en Havok que permite interactuar con numerosos objetos del entorno d… |
+
+**Respuesta del RAG:**
+
+> El contexto proporcionado no menciona ningún juego que permita diseñar cohetes y colocar naves en órbita con física realista. Por lo tanto, no puedo responder a la pregunta con la información disponible.
+
+### sentence-aware
+
+| # | Juego | Tipo | Idioma | Score | Fragmento |
+|---|---|---|---|---|---|
+| 1 | Kerbal Space Program | jugabilidad | es | 0.853 | El juego permite diseñar, construir y pilotar naves, como cohetes espaciales y aviones a partir de módulos prefabricados, también conocidos como partes. Estas partes incluyen los motores, tanques de combustible y las ala… |
+| 2 | Stellaris | jugabilidad | es | 0.792 | Stellaris es un juego de gran estrategia en tiempo real ambientado en el espacio en el año 2200. Los jugadores controlan naves espaciales y los buques de investigación, entre otras cosas. El combate se centra más en la p… |
+| 3 | Elite: Dangerous | jugabilidad | es | 0.772 | Se basa en la generación por procedimientos de acuerdo con los modelos científicos reales, de los cuales alrededor de 150 mil sistemas estelares se toman a partir de datos astronómicos del mundo real. El desarrollador de… |
+
+**Respuesta del RAG:**
+
+> El juego que permite diseñar cohetes y poner naves en órbita con una física realista es **Kerbal Space Program**[1].
+
+### semantic
+
+| # | Juego | Tipo | Idioma | Score | Fragmento |
+|---|---|---|---|---|---|
+| 1 | Kerbal Space Program | jugabilidad | es | 0.853 | El juego permite diseñar, construir y pilotar naves, como cohetes espaciales y aviones a partir de módulos prefabricados, también conocidos como partes. Estas partes incluyen los motores, tanques de combustible y las ala… |
+| 2 | Stellaris | jugabilidad | es | 0.803 | Stellaris es un juego de gran estrategia en tiempo real ambientado en el espacio en el año 2200. Los jugadores controlan naves espaciales y los buques de investigación, entre otras cosas.… |
+| 3 | Stellaris | resumen | es | 0.766 | Stellaris es un videojuego de gran estrategia 4X desarrollado y publicado por Paradox Interactive. El juego gira en torno a la exploración del espacio, la gestión de un imperio, la diplomacia y la guerra con otras civili… |
+
+**Respuesta del RAG:**
+
+> Kerbal Space Program es el juego que permite diseñar cohetes y otras naves a partir de piezas modulares y lanzarlas al espacio, ofreciendo una simulación de física orbital bastante realista[1].
+
+### Resumen
+
+| Estrategia | Juego top-1 | Score top-1 | ¿Kerbal en el top-5? | ¿El RAG responde? |
+|---|---|---|---|---|
+| fixed-size | Stellaris | 0.773 | no | no |
+| sentence-aware | Kerbal Space Program | 0.853 | sí | sí |
+| semantic | Kerbal Space Program | 0.853 | sí | sí |
+
+El pasaje sobre diseñar cohetes existe en las tres colecciones y en todas abre el chunk. La diferencia es lo que viene después: en fixed-size el chunk se llena hasta 256 tokens y sigue con otros temas del artículo, mientras que en sentence-aware mide menos de la mitad y trata solo del diseño de naves. Como el embedding representa todo el chunk, el de fixed-size queda "diluido" y otros juegos espaciales lo superan; el chunk más enfocado sube al primer lugar (score 0.853) y el modelo puede responder.
+
+<!-- /seccion -->
+
 <!-- seccion:historial -->
 ## Historial del usuario (`GET /users/{id}/history`)
 
@@ -254,15 +307,15 @@ GET /users/6b1738440eee517d2b0c7a73/history
 
 | Fecha (UTC) | Tipo | Estrategia | Consulta |
 |---|---|---|---|
-| 2026-12-09 00:19:16 | rag | sentence-aware | How did critics receive Hollow Knight and what did they praise? |
-| 2026-12-09 00:19:13 | rag | sentence-aware | Compara cómo se explora el mundo en Outer Wilds y en Subnautica |
-| 2026-12-09 00:19:10 | rag | sentence-aware | ¿Qué juegos de estrategia para Linux lanzados desde 2010 hay y en qué se diferen |
-| 2026-12-09 00:18:40 | rag | sentence-aware | How did critics receive Hollow Knight and what did they praise? |
-| 2026-12-09 00:18:37 | rag | sentence-aware | Compara cómo se explora el mundo en Outer Wilds y en Subnautica |
-| 2026-12-09 00:18:34 | rag | sentence-aware | ¿Qué juegos de estrategia para Linux lanzados desde 2010 hay y en qué se diferen |
-| 2026-12-09 00:18:27 | vectorial | sentence-aware | construir y gestionar una civilización a lo largo de la historia |
-| 2026-12-09 00:18:24 | vectorial | sentence-aware | construir y gestionar una civilización a lo largo de la historia |
-| 2026-12-09 00:18:22 | vectorial | sentence-aware | juego de supervivencia explorando un océano en un planeta alienígena |
-| 2026-12-08 23:56:00 | rag | sentence-aware | juego espacial de supervivencia |
+| 2026-12-09 00:30:22 | rag | semantic | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:30:18 | vectorial | semantic | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:30:16 | rag | sentence-aware | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:30:13 | vectorial | sentence-aware | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:30:11 | rag | fixed-size | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:30:07 | vectorial | fixed-size | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:29:36 | rag | semantic | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:29:33 | vectorial | semantic | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:29:30 | rag | sentence-aware | Juego para diseñar cohetes y poner naves en órbita con física realista |
+| 2026-12-09 00:29:27 | vectorial | sentence-aware | Juego para diseñar cohetes y poner naves en órbita con física realista |
 
 <!-- /seccion -->
