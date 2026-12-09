@@ -92,6 +92,26 @@ La latencia RAG incluye la búsqueda y la generación en Groq; la de recuperaci�
 | Q10 | semantic | 0.50 | 5 | 5 | 5 | no | NO | La respuesta identifica correctamente el juego 0 A.D. y sus características clave (RTS, gratuito, código abierto, civilizaciones antiguas) basándose fielmente en el contexto proporcionado. |
 <!-- /calidad -->
 
+<!-- chunks -->
+## Chunks generados por estrategia
+
+Calculado con un `$group` sobre la colección `chunks` (`scripts/analisis_chunks.py`). Los tokens son del tokenizador del modelo de embeddings.
+
+| Estrategia | Chunks | Chunks por documento | Tokens promedio | Tokens mín – máx | Caracteres promedio |
+|---|---|---|---|---|---|
+| fixed-size | 2589 | 5.1 | 234 | 33 – 258 | 999 |
+| sentence-aware | 4146 | 8.1 | 158 | 17 – 407 | 676 |
+| semantic | 3808 | 7.4 | 141 | 5 – 407 | 604 |
+
+- **fixed-size** produce los chunks más largos (234 tokens en promedio): llena cada ventana hasta 256 tokens sin mirar dónde termina una idea, así que cada chunk mezcla más temas. Es la causa de la dilución de su embedding que se ve en Q02, Q04 y Q08.
+- **sentence-aware** genera más chunks (4146, 8.1 por documento) y más cortos (158 tokens): el límite de 5 oraciones corta antes de llegar a 256 tokens y la oración de solapamiento repite contenido entre chunks vecinos.
+- **semantic** queda en medio en cantidad (3808) pero tiene los chunks más cortos en promedio (141 tokens) y la mayor variación (desde 5 tokens): corta donde cambia el tema, sin importar cuántas oraciones lleve.
+
+Chunks más cortos y enfocados recuperan mejor el pasaje exacto, a cambio de más documentos en la colección: sentence-aware tiene un 60 % más de chunks que fixed-size.
+
+**Chunks de más de 256 tokens.** En sentence-aware (3) y semantic (2) son oraciones sueltas más largas que el límite, como una lista de personajes de Final Fantasy VII en una sola oración. Estas estrategias nunca cortan dentro de una oración, así que la oración queda entera en su chunk y el modelo solo lee sus primeros 256 tokens al vectorizarla. En fixed-size el máximo pasa de 256 a 258 porque el texto del chunk se reconstruye y se vuelve a tokenizar, lo que puede cambiar uno o dos tokens en los bordes.
+<!-- /chunks -->
+
 ## Conclusión
 
 **sentence-aware es la mejor estrategia para GameRAG**, y es la que usa la API por defecto.
