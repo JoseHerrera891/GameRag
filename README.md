@@ -82,7 +82,7 @@ Cada búsqueda se guarda en `consultas` y, si se envía `usuario_id`, en el hist
 
 ```bash
 curl -X POST localhost:8000/search -F "consulta=juego de terror en el espacio" -F idioma=es -F k=3
-curl -X POST localhost:8000/search -F "imagen=@data/imagenes/0-a-d_1.jpg" -F k=3
+curl -X POST localhost:8000/search -F "imagen=@data/imagenes/hades_1.png" -F k=3
 curl -X POST localhost:8000/rag -H "Content-Type: application/json" -d '{"pregunta": "¿De qué trata Hollow Knight?"}'
 ```
 
@@ -92,7 +92,7 @@ curl -X POST localhost:8000/rag -H "Content-Type: application/json" -d '{"pregun
 |---|---|---|
 | Wikipedia en español e inglés | Texto de los documentos (resumen, lore, jugabilidad, reseña/recepción, desarrollo) | CC BY-SA 4.0 |
 | Wikidata | Metadatos de juegos: desarrolladores, distribuidores, géneros, plataformas, fecha | CC0 |
-| Wikimedia Commons | Imágenes (capturas de juegos libres, logos, fotos) | Licencia libre de cada archivo; autor y licencia guardados en `imagenes` |
+| Wikipedia | Imágenes: una portada o logo por juego, revisada a mano (`scripts/reemplazar_imagenes.py`) | Uso legítimo con fines académicos; enlace de origen y titular guardados en `imagenes` |
 
 Cada documento guarda la URL del artículo, el id de revisión y la licencia (`fuente`).
 Cada imagen guarda `url_origen`, `autor` y `licencia`. No se usan reseñas ni capturas de
