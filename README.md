@@ -47,6 +47,7 @@ docs/evidencia/
   respuestas_rag.json      las 30 respuestas del experimento
   calificaciones_rag.json  sus calificaciones
   demo_api.md              salida de demo_api.py
+  consultas_imagen/        imágenes usadas como consulta en la demo
 ```
 
 ## Puesta en marcha
@@ -163,5 +164,6 @@ Resumen (k = 5, 10 consultas; detalle en
 | semantic | 1.00 | 0.93 | 0.68 | 3.9 | 5.0 | 3.9 |
 
 sentence-aware da las mejores respuestas y es la estrategia por defecto de la API. Ejemplos
-reales de búsqueda semántica, filtros híbridos, RAG complejo y la misma consulta con las tres
+reales de búsqueda semántica, filtros híbridos, búsqueda de imágenes (texto, imagen y
+multimodal), RAG complejo y la misma consulta con las tres
 estrategias en [demo_api.md](docs/evidencia/demo_api.md).
