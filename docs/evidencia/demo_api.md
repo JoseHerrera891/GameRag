@@ -1,6 +1,6 @@
 # Demo de la API de GameRAG
 
-Salida real de `scripts/demo_api.py` contra la API local y MongoDB Atlas (última ejecución: 2026-12-08 19:30). Los fragmentos se recortan para leerlos.
+Salida real de `scripts/demo_api.py` contra la API local y MongoDB Atlas (última ejecución: 2026-12-08 22:37). Los fragmentos se recortan para leerlos.
 
 <!-- seccion:busqueda -->
 ## Búsqueda semántica y filtros híbridos (`POST /search`)
@@ -101,6 +101,105 @@ Latencia: 89.6 ms
 | 3 | Chrono Trigger | Chrono Trigger: Development | desarrollo | en | 0.940 |
 | 4 | Chrono Trigger | Chrono Trigger: Desarrollo | desarrollo | es | 0.890 |
 | 5 | Chrono Trigger | Chrono Trigger: Introducción | resumen | en | 0.887 |
+
+<!-- /seccion -->
+
+<!-- seccion:imagenes -->
+## Búsqueda de imágenes con CLIP (`POST /search`, `modo=imagen`)
+
+La colección `imagenes` tiene una portada o logo por juego (52), con su embedding CLIP de 512 dimensiones en el índice `vector_index_img`. CLIP pone textos e imágenes en el mismo espacio, así que la consulta puede ser un texto, una imagen o las dos. Las imágenes de consulta no están en la colección: son capturas y artes de Wikimedia Commons con licencia libre (ver [consultas_imagen/fuentes.md](consultas_imagen/fuentes.md)).
+
+### 1. Texto → imagen
+
+Se describe lo que se quiere ver, sin nombrar el juego.
+
+```http
+POST /search
+{
+  "modo": "imagen",
+  "consulta": "underwater ocean diving",
+  "k": 3,
+  "usuario_id": "6b1738440eee517d2b0c7a73"
+}
+```
+
+Latencia: 118.6 ms
+
+| # | Imagen | Juego | Score |
+|---|---|---|---|
+| 1 | <img src="../../data/imagenes/subnautica_1.png" height="50"> | Subnautica | 0.638 |
+| 2 | <img src="../../data/imagenes/doom_1.png" height="50"> | Doom | 0.620 |
+| 3 | <img src="../../data/imagenes/undertale_1.png" height="50"> | Undertale | 0.606 |
+
+```http
+POST /search
+{
+  "modo": "imagen",
+  "consulta": "red cowboy western",
+  "k": 3,
+  "usuario_id": "6b1738440eee517d2b0c7a73"
+}
+```
+
+Latencia: 125.8 ms
+
+| # | Imagen | Juego | Score |
+|---|---|---|---|
+| 1 | <img src="../../data/imagenes/red-dead-redemption-2_1.png" height="50"> | Red Dead Redemption 2 | 0.644 |
+| 2 | <img src="../../data/imagenes/hedgewars_1.png" height="50"> | Hedgewars | 0.615 |
+| 3 | <img src="../../data/imagenes/stardew-valley_1.png" height="50"> | Stardew Valley | 0.614 |
+
+```http
+POST /search
+{
+  "modo": "imagen",
+  "consulta": "a penguin driving a kart",
+  "k": 3,
+  "usuario_id": "6b1738440eee517d2b0c7a73"
+}
+```
+
+Latencia: 118.0 ms
+
+| # | Imagen | Juego | Score |
+|---|---|---|---|
+| 1 | <img src="../../data/imagenes/supertuxkart_1.png" height="50"> | SuperTuxKart | 0.618 |
+| 2 | <img src="../../data/imagenes/chrono-trigger_1.png" height="50"> | Chrono Trigger | 0.605 |
+| 3 | <img src="../../data/imagenes/portal-2_1.png" height="50"> | Portal 2 | 0.603 |
+
+### 2. Imagen → imagen
+
+Se sube una imagen y se buscan las más parecidas. La consulta nunca es idéntica a la imagen guardada: es otro logo, otra portada o una captura del juego.
+
+| Imagen de consulta | Qué es | Top-1 | Score | Top-2 | Top-3 | ¿Acierta? |
+|---|---|---|---|---|---|---|
+| <img src="consultas_imagen/xonotic_2.png" height="70"> | Icono antiguo de Xonotic | **Xonotic** | 0.964 | Elite: Dangerous | Undertale | sí |
+| <img src="consultas_imagen/kerbal-space-program_3.png" height="70"> | Portada del disco de la banda sonora de Kerbal Space Program | **Kerbal Space Program** | 0.779 | Stellaris | No Man's Sky | sí |
+| <img src="consultas_imagen/luanti_2.jpg" height="70"> | Captura de Luanti (Minetest) | **Luanti** | 0.828 | Undertale | Minecraft | sí |
+| <img src="consultas_imagen/warzone-2100_1.jpg" height="70"> | Pantalla principal de Warzone 2100 | **Warzone 2100** | 0.793 | Elite: Dangerous | Minecraft | sí |
+| <img src="consultas_imagen/supertuxkart_1.png" height="70"> | Captura de una carrera en SuperTuxKart | Super Mario Odyssey | 0.811 | Hedgewars | Luanti | no |
+
+En negrita el juego correcto. Los cuatro primeros encuentran su juego en el primer lugar. La captura de SuperTuxKart no: la base solo tiene el logo del juego, que no se parece a una carrera, y CLIP la acerca a la portada colorida de Super Mario Odyssey. Con una sola imagen por juego, una captura de gameplay solo acierta si se parece a la portada o al logo guardado.
+
+### 3. Multimodal: imagen sola frente a imagen + texto
+
+Con imagen y texto, la API suma los dos vectores CLIP normalizados y busca con el resultado. El texto corrige los casos en que la imagen sola falla.
+
+| Imagen de consulta | Texto agregado | Solo imagen (top-3) | Imagen + texto (top-3) |
+|---|---|---|---|
+| <img src="consultas_imagen/celeste_2.png" height="70"> | pixel art mountain climbing platformer | Stellaris, **Celeste**, No Man's Sky | **Celeste**, No Man's Sky, Stardew Valley |
+| <img src="consultas_imagen/supertuxkart_1.png" height="70"> | open source kart racing game with Tux the penguin | Super Mario Odyssey, Hedgewars, Luanti | Super Mario Odyssey, **SuperTuxKart**, Hedgewars |
+| <img src="consultas_imagen/0-a-d_1.jpg" height="70"> | ancient civilizations real-time strategy | God of War, Mass Effect 2, Terraria | God of War, **0 A.D.**, Mass Effect 2 |
+
+En negrita el juego correcto. Con la portada de Celeste, la imagen sola pone primero a Stellaris (otra portada con montañas y cielo) y el texto sube Celeste al primer lugar. En SuperTuxKart y 0 A.D. el juego correcto no estaba en el top-3 y con el texto entra al segundo lugar.
+
+Ejemplo de la petición multimodal (`multipart/form-data`):
+
+```bash
+curl -X POST localhost:8000/search -F modo=imagen -F k=3 \
+  -F "imagen=@docs/evidencia/consultas_imagen/celeste_2.png" \
+  -F "consulta=pixel art mountain climbing platformer"
+```
 
 <!-- /seccion -->
 
