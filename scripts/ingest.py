@@ -116,6 +116,8 @@ def main():
         etiquetas = [g.lower() for g in juego["generos"]]
         if PALABRAS_CAPTURA.search(img["archivo_commons"] + " " + img["descripcion"]):
             etiquetas.append("captura de pantalla")
+        if img.get("clase"):
+            etiquetas.append(img["clase"])
         _id = ObjectId()
         imgs_por_juego.setdefault(img["juego_slug"], []).append(_id)
         filas.append({
